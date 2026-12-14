@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import { articleSummaries, categorySummaries } from '@/lib/articles';
-import { githubProfileUrl } from '@/lib/author';
 import ArticleCover from './ArticleCover';
-import { LinkIcon } from './ArticleAuthorCard';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import Icon from './Icon';
@@ -28,14 +26,8 @@ export default function HomePage() {
               <a className="read-link" href="#posts">
                 浏览文章 <Icon name="down" size={17} />
               </a>
-              <a
-                className="github-link"
-                href={githubProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer me"
-              >
-                <LinkIcon kind="github" />
-                GitHub <Icon name="upRight" size={15} />
+              <a className="topics-link" href="#topics">
+                直达主题 <Icon name="down" size={17} />
               </a>
             </div>
           </div>

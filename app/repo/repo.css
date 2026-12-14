@@ -156,9 +156,6 @@
   padding: 23px 20px;
   border-bottom: 1px solid var(--line);
 }
-.repo-file-row:hover {
-  background: color-mix(in srgb, var(--accent) 4%, transparent);
-}
 .repo-file-copy {
   display: flex;
   gap: 20px;

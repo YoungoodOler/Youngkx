@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { author, githubProfileUrl } from '@/lib/author';
+import { author, githubProfileUrl, outlookEmail, type AuthorLink } from '@/lib/author';
 import { LinkIcon } from './ArticleAuthorCard';
 import Icon from './Icon';
 
@@ -11,17 +11,16 @@ const projects = [
     mark: 'layer',
   },
   {
-    name: '简单计算机实验台',
-    description: '单步运行一段程序，观察 CPU 取指、译码和执行的过程。',
-    href: '/demos/simple-computer/',
-    mark: 'computer',
-  },
-  {
     name: 'Youngkx Blog',
     description: '用 Next.js 和 Cloudflare 搭建的个人博客，收录学习笔记和校园随笔。',
     href: `${githubProfileUrl}/Youngkx.github.oi`,
     mark: 'blog',
   },
+];
+
+const contacts: AuthorLink[] = [
+  ...author.links,
+  { kind: 'email', label: outlookEmail, href: `mailto:${outlookEmail}` },
 ];
 
 export default function About() {
@@ -73,8 +72,8 @@ export default function About() {
       <section className="about-contact" id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">联系我</h2>
         <ul>
-          {author.links.map(({ href, kind, label }) => (
-            <li key={kind}>
+          {contacts.map(({ href, kind, label }) => (
+            <li key={href}>
               <a
                 href={href}
                 target={kind === 'email' ? undefined : '_blank'}

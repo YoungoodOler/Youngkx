@@ -21,10 +21,7 @@ test('关于页直接展示个人简介、项目与个人经历，不加载首�
     'href',
     githubProfileUrl + '/Youngkx.github.oi',
   );
-  await expect(projects.getByRole('link', { name: /简单计算机/ })).toHaveAttribute(
-    'href',
-    '/demos/simple-computer/',
-  );
+  await expect(projects.getByRole('link', { name: /简单计算机/ })).toHaveCount(0);
   await expect(
     page.locator('.about-content canvas, .page-backdrop, .tech-text, .lanyard'),
   ).toHaveCount(0);
@@ -36,14 +33,16 @@ test('关于页直接展示个人简介、项目与个人经历，不加载首�
   await expect(milestone.locator('time')).toHaveAttribute('datetime', '2023-10');
   await expect(milestone).toHaveText(/2023\.10\s*建立了这个 blog 网站/);
   await expect(timeline.getByRole('link')).toHaveCount(0);
-  const demoHref = await projects.getByRole('link', { name: /简单计算机/ }).getAttribute('href');
-  expect((await page.request.get(demoHref!)).status()).toBe(200);
 });
 
 test('关于页保留联系方式和留言入口，窄屏下各区块顺序正确', async ({ page }) => {
   await page.goto('/about/#contact');
   const contact = page.getByRole('region', { name: '联系我' });
   await expect(contact).toBeInViewport();
+  await expect(contact.getByRole('link', { name: 'ykx756474427@outlook.com' })).toHaveAttribute(
+    'href',
+    'mailto:ykx756474427@outlook.com',
+  );
   for (const { label, href } of author.links) {
     await expect(contact.getByRole('link', { name: label })).toHaveAttribute('href', href);
   }

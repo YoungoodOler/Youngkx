@@ -124,6 +124,7 @@ html[data-theme='dark'] .kian-cel {
   gap: 16px;
 }
 .intro-actions a {
+  padding-inline: 27px;
   gap: 12px;
   display: inline-flex;
   align-items: center;
@@ -141,14 +142,11 @@ html[data-theme='dark'] .kian-cel {
 .read-link {
   background: var(--ink);
   color: var(--bg);
-  padding-inline: 27px;
 }
-.intro-actions .github-link {
+.topics-link {
   border: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
-  padding-inline: 22px;
-  gap: 10px;
 }
-.github-link svg:last-child {
+.topics-link svg {
   color: var(--muted);
 }
 .intro-actions a:hover {
@@ -157,7 +155,7 @@ html[data-theme='dark'] .kian-cel {
 .read-link:hover {
   background: var(--accent);
 }
-.github-link:hover {
+.topics-link:hover {
   border-color: var(--ink);
 }
 .latest {
@@ -421,10 +419,6 @@ html[data-theme='dark'] .kian-cel {
     height: 44px;
     padding: 0 19px;
   }
-  .intro-actions .github-link {
-    padding: 0 16px;
-    gap: 8px;
-  }
   .recent-grid,
   .shortcuts {
     grid-template-columns: 1fr;
@@ -530,8 +524,7 @@ html[data-theme='dark'] .kian-cel {
   .topic-index {
     grid-template-columns: 1fr;
   }
-  .intro-actions a,
-  .intro-actions .github-link {
+  .intro-actions a {
     gap: 6px;
     padding: 0 12px;
   }

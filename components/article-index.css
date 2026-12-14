@@ -217,6 +217,17 @@ html[data-theme='light'] .articles-page {
 .directory-row:is(:hover, :focus-visible) svg {
   transform: translate(2px, -2px);
 }
+.archive-list[data-compact='true'] :is(.archive-opening, .article-cover) {
+  position: absolute;
+  grid-area: auto;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.archive-list[data-compact='true'] .archive-tags {
+  text-align: right;
+  padding-top: 0;
+}
 .archive-list[data-compact='true'] {
   --row-pad: 24px;
 }

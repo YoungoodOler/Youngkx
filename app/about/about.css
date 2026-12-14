@@ -84,9 +84,6 @@
 .project-mark--layer {
   background: #99caff url('/illustrations/layer.png') center / 63% no-repeat;
 }
-.project-mark--computer {
-  background: #97dee3 url('/illustrations/processor.svg') center / auto 100% no-repeat;
-}
 .project-mark--blog {
   background: #ffcf6c;
 }

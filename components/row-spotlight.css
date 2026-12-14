@@ -1,4 +1,4 @@
-/* Card spotlight: rows glow where the pointer is, fill and border both. */
+/* Fade the spotlight at the open ends of each row. */
 :is(.directory-row, .repo-file-row) {
   position: relative;
   isolation: isolate;
@@ -11,6 +11,8 @@
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
+  --row-fade: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: var(--row-fade);
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -25,24 +27,16 @@
 }
 
 .directory-row::after {
-  inset: -1px;
-  padding: 1px;
+  inset: -1px 0;
+  mask-image:
+    var(--row-fade),
+    linear-gradient(#000 1px, transparent 1px calc(100% - 1px), #000 calc(100% - 1px));
+  mask-composite: intersect;
   background: radial-gradient(
     240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
     color-mix(in srgb, var(--accent) 75%, transparent),
     transparent 70%
   );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-}
-
-:is(.directory-row, .repo-file-row):hover {
-  background: transparent;
 }
 
 :is(.directory-row, .repo-file-row):is(:hover, :focus-visible)::before,

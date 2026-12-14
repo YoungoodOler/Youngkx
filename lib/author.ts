@@ -7,6 +7,7 @@ export type AuthorLink = {
 };
 
 export const githubProfileUrl = 'https://github.com/YoungoodOler';
+export const outlookEmail = 'ykx756474427@outlook.com';
 
 export const author = {
   name: 'Youngkx',

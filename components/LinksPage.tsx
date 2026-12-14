@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { outlookEmail } from '@/lib/author';
 import {
   createDefaultFriendLinksPayload,
   friendLinksPath,
@@ -18,7 +19,7 @@ import SiteFooter from './SiteFooter';
 import DirectoryHeader from './DirectoryHeader';
 import SiteHeader from './SiteHeader';
 
-const contactEmails = ['ykx756474427@outlook.com', 'ykx756474427@gmail.com'];
+const contactEmails = [outlookEmail, 'ykx756474427@gmail.com'];
 
 export default function LinksPage() {
   const { authorized } = useAdminSession();
