@@ -15,165 +15,503 @@ async function openPage(page: Page, pathname: string) {
   }
 }
 
-test('首页首屏显示大 Logo 和 Tech Text，字符背景随首屏滚走', async ({ page }) => {
-  await useStoredTheme(page);
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-
-  const heading = page.getByRole('heading', { level: 1, name: 'Youngkx Blog' });
-  const background = page.locator('.home-ascii-background');
-  const largeLogo = page.locator('.electric-logo');
-  const cards = page.getByRole('region', { name: 'Cards', exact: true });
-  const brand = page.getByRole('link', { name: 'Youngkx Blog 首页' });
-  await expect(heading).toBeInViewport();
-  await expect(heading).toHaveAttribute('data-tech-text', '');
-  await expect(largeLogo).toHaveAttribute('data-electric-logo', '');
-  await expect(largeLogo).toBeInViewport();
-  await expect(background.locator('canvas')).toBeVisible();
-  await expect(page.locator('.writing-background .dot-grid')).toHaveCount(1);
-  await expect(brand).toHaveAttribute('href', '#top');
-  await expect(brand).toHaveAttribute('data-sticker-peel', '');
-  await expect(cards.getByRole('heading', { name: 'Cards', exact: true })).not.toBeInViewport();
-
-  const bgTop = await background.evaluate((element) => element.getBoundingClientRect().top);
-  await page.evaluate(() => window.scrollTo({ top: 180, behavior: 'instant' }));
-  await expect
-    .poll(() => background.evaluate((element) => element.getBoundingClientRect().top))
-    .toBeLessThan(bgTop - 175);
-  await cards.evaluate((element) => element.scrollIntoView({ behavior: 'instant' }));
-  await expect(background).not.toBeInViewport();
-  await expect(cards.getByRole('heading', { name: 'Cards', exact: true })).toBeInViewport();
-  await expect(largeLogo.locator('canvas')).toHaveCount(0);
-});
-
-test('导航和 Cards 标题保留各自的界面字体', async ({ page }) => {
+test('首页展示人物插画、阅读入口和三篇最新文章，不请求旧光带', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(new URL(r.url()).pathname));
   await useStoredTheme(page);
   await openPage(page, '/');
-
-  const fonts = await page.evaluate(() => ({
-    navigation: getComputedStyle(document.querySelector('.nav-links')!).fontFamily,
-    title: getComputedStyle(document.querySelector('#signal-deck-title')!).fontFamily,
-  }));
-
-  expect(fonts.navigation).not.toBe(fonts.title);
-  expect(fonts.navigation.toLowerCase()).not.toContain('mono');
-  expect(fonts.title.toLowerCase()).toContain('georgia');
-  await expect(page.locator('.nav-links')).toContainText('Home');
-  await expect(page.locator('.nav-links')).not.toContainText('HOME');
-  await expect(page.locator('.nav-links a')).toHaveText(['Home', 'Cards', 'Articles', 'Topics']);
-  await expect(page.locator('.nav-links a[href="#interactive-cards"]')).toHaveText('Cards');
+  await expect(page.getByRole('heading', { name: 'Youngkx Blog' })).toBeInViewport();
+  await expect(page.getByRole('link', { name: '浏览文章' })).toBeInViewport();
+  await expect(page.locator('.intro-art svg')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.intro-art [data-view="profile"]')).toBeVisible();
+  expect(requests).toContain('/illustrations/paper-grain.webp');
+  await expect(page.locator('.intro')).toHaveCSS('background-image', 'none');
+  await expect(page.locator('.brand')).toHaveAttribute('data-sticker-peel', '');
+  expect(requests.filter((p) => /\/signal\/|archive-pass|article-titles\.json/.test(p))).toEqual(
+    [],
+  );
+  await page.getByRole('link', { name: '浏览文章' }).click();
+  await expect(page).toHaveURL(/#posts$/);
+  await expect(page.locator('#posts .recent')).toHaveCount(3);
+  await expect(page.locator('#posts h3').first()).toBeInViewport();
+  const title = await page.locator('.recent h3').first().innerText();
+  await page.locator('.recent').first().click();
+  await expect(page.locator('.modern-article-hero h1')).toHaveText(title);
 });
 
-test('文章区点阵随系统动效设置暂停并恢复', async ({ page }) => {
-  await page.goto('/');
-  await page
-    .locator('#posts')
-    .evaluate((element) => element.scrollIntoView({ behavior: 'instant' }));
-
-  const ghost = page.locator('.articles-dot-grid__ghost');
-  const spot = ghost.locator('.articles-dot-grid__spot');
-  const position = () => spot.evaluate((element: HTMLElement) => element.style.transform);
-  await expect(ghost).toHaveAttribute('data-on', '');
-  const moving = await position();
-  expect(moving).toContain('translate3d');
-  await expect.poll(position).not.toBe(moving);
-
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(ghost).toHaveCSS('transition-duration', '0s');
-  const paused = await spot.evaluate(async (element: HTMLElement) => {
-    await new Promise(requestAnimationFrame);
-    const start = element.style.transform;
-    for (let frame = 0; frame < 12; frame++) await new Promise(requestAnimationFrame);
-    return { start, end: element.style.transform };
-  });
-  expect(paused.end).toBe(paused.start);
-
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect.poll(position).not.toBe(paused.end);
-
-  if (await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches)) {
-    const canvas = page.locator('.articles-dot-grid__viewport canvas');
-    await expect(canvas).toBeInViewport();
-    const box = await canvas.boundingBox();
-    if (!box) throw new Error('找不到点阵画布');
-    await page.mouse.move(box.x + box.width / 2, Math.max(0, box.y) + 20);
-    await expect(ghost).not.toHaveAttribute('data-on', '');
-    await expect(ghost).toHaveAttribute('data-on', '');
-  }
-});
-
-test('滚轮连续通过 Cards 且可以立即反向滚动', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name.startsWith('mobile'), '桌面滚轮回归测试');
-  await useStoredTheme(page);
-  await openPage(page, '/#interactive-cards');
-
-  const carousel = page.getByRole('region', { name: '站点入口' });
-  await expect(carousel).toHaveAttribute('data-renderer', 'liquid', { timeout: 15_000 });
-  const box = await carousel.locator('canvas').boundingBox();
-  if (!box) throw new Error('找不到 Liquid 轮播画布');
-  const initialScroll = await page.evaluate(() => window.scrollY);
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.wheel(0, 800);
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(initialScroll + 500);
-  const forwardScroll = await page.evaluate(() => window.scrollY);
-  await page.mouse.wheel(0, -600);
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(forwardScroll - 400);
-});
-
-test('主页 Cards 使用 Liquid 轮播并显示最新文章标题', async ({ page }, testInfo) => {
-  await useStoredTheme(page);
-  await openPage(page, '/#interactive-cards');
-
-  const carousel = page.getByRole('region', { name: '站点入口' });
-  const latest = carousel.getByRole('link', { name: /打开最新文章/ });
-  const topics = carousel.getByRole('link', { name: '浏览文章主题' });
-  const repo = carousel.getByRole('link', { name: '打开文件仓库 Repo' });
-  const firstArticle = page.locator('#posts .article-card').first();
-  await expect(latest.locator('small')).toHaveText(await firstArticle.locator('h3').innerText());
-  const latestHref = await firstArticle.getByRole('link').getAttribute('href');
-  if (!latestHref) throw new Error('找不到最新文章链接');
-  await expect(latest).toHaveAttribute('href', latestHref);
-  await expect(latest).toBeInViewport();
-  await expect(carousel).toHaveAttribute('data-renderer', 'liquid', { timeout: 15_000 });
-  await expect(page.locator('.card-swap, .global-particle-scene')).toHaveCount(0);
-
-  const canvas = carousel.locator('canvas');
-  await expect(canvas).toBeInViewport();
-  const box = await canvas.boundingBox();
-  if (!box) throw new Error('找不到 Liquid 轮播画布');
-  const x = Math.round(box.x + box.width * 0.67);
-  const y = Math.round(box.y + box.height / 2);
-  const distance = Math.round(Math.min(box.width * 0.63, 310));
-
-  if (testInfo.project.name.startsWith('mobile')) {
-    const client = await page.context().newCDPSession(page);
-    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
-    for (const fraction of [0.16, 0.4, 0.65, 1]) {
-      await client.send('Input.dispatchTouchEvent', {
-        type: 'touchMove',
-        touchPoints: [{ x: x - Math.round(distance * fraction), y }],
-      });
+test('首页插画从侧脸打字转到正面落下，抓住文章上沿，再走到主题卡旁', async ({ page }) => {
+  await openPage(page, '/');
+  await page.evaluate(() => document.fonts.ready);
+  const art = page.locator('.intro-art');
+  const face = art.locator('[data-view]');
+  const topic = page.locator('.topic-actor');
+  const distance = await page.locator('.intro-sequence').evaluate((el) => el.clientHeight);
+  const extra = distance - (await page.locator('.intro').evaluate((el) => el.clientHeight));
+  const stage = await art.evaluate((el) => el.clientHeight);
+  const takeoff = extra * 0.62;
+  const landing = extra + stage * 0.22;
+  expect(takeoff).toBeGreaterThan(800);
+  expect(landing - takeoff).toBeGreaterThan(550);
+  const stool = art.locator('[data-seat]');
+  const positions = () =>
+    art.evaluate((el) => {
+      const seat = el.querySelector('[data-seat]')!.getBoundingClientRect();
+      const title = document.querySelector('#home-title')!.getBoundingClientRect();
+      return [seat, title].map(({ x, y }) => ({ x, y }));
+    });
+  const [initialSeat, initialTitle] = await positions();
+  const cardHeight = await page
+    .locator('#posts .recent')
+    .first()
+    .evaluate((el) => el.clientHeight);
+  const seek = async (frame: number) => {
+    await page.evaluate(
+      (top) => window.scrollTo({ top, behavior: 'instant' }),
+      Math.round(
+        frame <= 31
+          ? (takeoff * frame) / 31
+          : frame <= 50
+            ? takeoff + ((landing - takeoff) * (frame - 31)) / 19
+            : landing + ((distance - landing) * (frame - 50)) / 45,
+      ),
+    );
+    await expect(art).toHaveAttribute('data-frame', String(frame));
+  };
+  let crouchX = 0;
+  const heldPose = async (actor: typeof art, expected: number) => {
+    const frames = await actor.evaluate(async (el) => {
+      const next = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      await next();
+      await next();
+      const poses = [];
+      for (let i = 0; i < 6; i++) {
+        await next();
+        poses.push(Number((el as HTMLElement).dataset.frame));
+      }
+      return poses;
+    });
+    expect(frames).toEqual(Array(6).fill(expected));
+  };
+  await expect(art).toHaveAttribute('data-frame', '0');
+  expect(await art.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), Math.round(takeoff));
+  await heldPose(art, 31);
+  let wavePosition: number[] | undefined;
+  for (const [frame, view] of [
+    [0, 'profile'],
+    [2, 'profile'],
+    [8, 'turning'],
+    [10, 'three-quarter'],
+    [13, 'front'],
+    [17, 'front'],
+    [21, 'front'],
+    [26, 'front'],
+    [29, 'front'],
+    [31, 'front'],
+    [32, 'front'],
+    [36, 'front'],
+    [37, 'front'],
+    [41, 'front'],
+    [42, 'front'],
+    [49, 'front'],
+  ] as const) {
+    await seek(frame);
+    await expect(face).toHaveAttribute('data-view', view);
+    const height = await face.evaluate(
+      (el) => el.closest('svg > g > g')!.getBoundingClientRect().height,
+    );
+    expect(height).toBeLessThanOrEqual(cardHeight);
+    const head = (await face.boundingBox())!;
+    const shirt = (await art.locator('[data-shirt]').boundingBox())!;
+    const headX = head.x + head.width / 2;
+    const chestX = shirt.x + shirt.width / 2;
+    if (frame <= 32) {
+      const [seat, heading] = await positions();
+      if (frame <= 26) {
+        expect(heading.y).toBeCloseTo(initialTitle.y, 1);
+        expect(seat.y).toBeCloseTo(initialSeat.y, 1);
+      }
+      if (frame === 31) expect(heading.y).toBeLessThan(initialTitle.y - 2);
+      expect(seat.y - heading.y).toBeCloseTo(initialSeat.y - initialTitle.y, 1);
+      expect(seat.x - heading.x).toBeCloseTo(initialSeat.x - initialTitle.x, 1);
     }
-    // Let the velocity sample expire to exercise snap-to-card without a fling.
-    await page.waitForTimeout(120);
-    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await client.detach();
-  } else {
-    await page.mouse.move(x, y);
-    await page.mouse.down();
-    await page.mouse.move(x - distance, y, { steps: 8 });
-    await page.waitForTimeout(120);
-    await page.mouse.up();
+    if (frame >= 13 && frame <= 21) {
+      const seat = (await stool.boundingBox())!;
+      const position = [headX, head.y - seat.y, chestX, shirt.y - seat.y];
+      if (wavePosition)
+        position.forEach((value, i) => expect(value).toBeCloseTo(wavePosition![i], 1));
+      else wavePosition = position;
+    }
+    if (frame === 0) {
+      expect(headX).toBeGreaterThan(chestX);
+      const keyboard = (await art.locator('[data-keyboard]').boundingBox())!;
+      const fingers = art.locator('[data-fingers]');
+      await expect(fingers).toHaveCount(2);
+      for (const hand of await fingers.all()) {
+        const box = (await hand.boundingBox())!;
+        expect(box.x + box.width).toBeGreaterThan(keyboard.x);
+        expect(box.x + box.width).toBeLessThan(keyboard.x + keyboard.width);
+        expect(box.y + box.height).toBeGreaterThan(keyboard.y - 3);
+        expect(box.y + box.height).toBeLessThan(keyboard.y + keyboard.height + 1);
+      }
+    }
+    if (view === 'front') expect(Math.abs(headX - chestX)).toBeLessThan(head.width * 0.1);
+    if (frame === 31) crouchX = headX;
+    if (frame === 32) expect(Math.abs(headX - crouchX)).toBeLessThan(head.width * 0.05);
+    if (frame === 37 || frame === 41) {
+      const nav = (await page.locator('.nav').boundingBox())!;
+      expect(head.y).toBeGreaterThan(nav.y + nav.height);
+    }
   }
+  const hands = art.locator('[data-grip]');
+  await seek(50);
+  await expect(hands).toHaveCount(2);
+  const width = (await hands.first().boundingBox())!.width;
+  await seek(57);
+  await expect(art).toHaveAttribute('data-scene', 'catch');
+  await seek(71);
+  await expect(art).toHaveAttribute('data-scene', 'peek');
+  await expect(face).toHaveAttribute('data-view', 'front');
+  const edge = await page.locator('#posts').evaluate((el) => el.getBoundingClientRect().top);
+  await expect(hands).toHaveCount(2);
+  for (const hand of await hands.all()) {
+    const rect = (await hand.boundingBox())!;
+    expect(rect.y).toBeLessThan(edge);
+    expect(rect.y + rect.height).toBeGreaterThan(edge);
+  }
+  await seek(82);
+  await expect(art).toHaveAttribute('data-scene', 'drop');
+  await expect(hands).toHaveCount(2);
+  for (const hand of await hands.all()) {
+    expect((await hand.boundingBox())!.width).toBeCloseTo(width, 1);
+  }
+  await seek(94);
+  await expect(face).toHaveCount(0);
+  const cardEdge = (await topic.boundingBox())!.x;
+  const walker = topic.locator('[data-view]');
+  const hidden = (await walker.boundingBox())!;
+  expect(hidden.x + hidden.width).toBeLessThanOrEqual(cardEdge);
+  const advance = async (frame: number) => {
+    await topic.evaluate((stage, frame) => {
+      const sequence = stage.closest<HTMLElement>('.topic-sequence')!;
+      const track = stage.closest<HTMLElement>('.topic-stage')!;
+      const top = sequence.getBoundingClientRect().top + scrollY;
+      const start =
+        top +
+        stage.getBoundingClientRect().top -
+        track.getBoundingClientRect().top -
+        innerHeight +
+        Math.min(95, innerHeight * 0.14);
+      const end = Math.min(
+        document.documentElement.scrollHeight - innerHeight,
+        top + sequence.clientHeight - track.offsetHeight - parseFloat(getComputedStyle(track).top),
+      );
+      window.scrollTo({
+        top: start + ((end - start) * frame) / 100,
+        behavior: 'instant',
+      });
+    }, frame);
+    await heldPose(topic, frame);
+  };
+  await advance(15);
+  await expect(walker).toHaveAttribute('data-view', 'front');
+  const peek = (await walker.boundingBox())!;
+  expect(peek.x + peek.width * 0.5).toBeGreaterThan(cardEdge);
+  await advance(32);
+  const withdrawn = (await walker.boundingBox())!;
+  expect(withdrawn.x + withdrawn.width).toBeLessThanOrEqual(cardEdge);
+  await advance(68);
+  await expect(topic.locator('[data-cadence]')).toHaveAttribute('data-cadence', 'walk');
+  await expect(walker).toHaveAttribute('data-view', 'profile');
+  const walkingHead = (await walker.boundingBox())!;
+  const walkingShirt = (await topic.locator('[data-shirt]').boundingBox())!;
+  expect(walkingHead.x + walkingHead.width / 2).toBeGreaterThan(
+    walkingShirt.x + walkingShirt.width / 2,
+  );
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
+  );
+  await expect(topic).toHaveAttribute('data-frame', '100');
+  await expect(walker).toHaveAttribute('data-view', 'profile');
+  await expect(topic.locator('[data-cadence]')).toHaveAttribute('data-cadence', 'lean');
+  const arm = (await topic.locator('[data-arm="-1"]').boundingBox())!;
+  expect(Math.abs(arm.x - cardEdge)).toBeLessThan(7);
+  const heels = await topic
+    .locator('[data-shoe]')
+    .evaluateAll((shoes) => shoes.map((s) => s.getBoundingClientRect().left));
+  expect(Math.min(...heels) - cardEdge).toBeLessThan(10);
+  await expect(topic).toHaveCSS('pointer-events', 'none');
+  await seek(42);
+  await expect(face).toHaveAttribute('data-view', 'front');
+  await seek(0);
+  await expect(face).toHaveAttribute('data-view', 'profile');
+  await expect(topic).toHaveAttribute('data-frame', '0');
+});
 
-  await expect(topics).toHaveAttribute('href', '/categories/');
-  await expect(topics).toBeInViewport();
-  await expect(page).toHaveURL(/\/#interactive-cards$/);
+test('手机主题卡片等宽等高，人物不遮挡文字', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await openPage(page, '/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 370, 375, 390, 430, 540, 760]) {
+    await page.setViewportSize({ width, height: 844 });
+    const cards = await page.locator('.topic-index a').evaluateAll((links) =>
+      links.map((link) => {
+        const r = link.getBoundingClientRect();
+        const actor = document.querySelector('.topic-actor')!.getBoundingClientRect();
+        return {
+          width: r.width,
+          height: r.height,
+          clear: r.right <= actor.left + 0.1 && link.scrollWidth <= link.clientWidth,
+        };
+      }),
+    );
+    expect(cards.length).toBeGreaterThan(1);
+    for (const card of cards) {
+      expect(card.width).toBeCloseTo(cards[0].width, 1);
+      expect(card.height).toBeCloseTo(cards[0].height, 1);
+      expect(card.clear).toBe(true);
+    }
+  }
+});
 
-  await topics.press('End');
-  await expect(repo).toBeFocused();
-  await expect(repo).toHaveAttribute('href', '/repo/');
-  await carousel.getByRole('button', { name: '下一张卡片' }).click();
-  await expect(latest).toHaveAttribute('href', latestHref);
+test('减少动效时保留静态插画、主题切换和旧锚点', async ({ page }) => {
+  await useStoredTheme(page, 'light');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openPage(page, '/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('.intro-art svg')).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 100));
+  await expect(page.locator('.intro-art')).toHaveAttribute('data-frame', '0');
+  await expect(page.locator('.topic-actor')).toHaveAttribute('data-frame', '100');
+  await expect(page.locator('.intro-art canvas, .brand canvas')).toHaveCount(0);
+  await page.getByRole('button', { name: '切换主题' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('.site-transition')).toHaveCount(0);
+  await page.goto('/#topics');
+  await expect(page.getByRole('heading', { name: /主题索引/ })).toBeInViewport();
+  const topic = page.locator('.topic-index a').first();
+  await topic.click();
+  await expect(page).toHaveURL(/\/articles\/#oi$/);
+  const oi = page.getByRole('button', { name: 'OI', exact: true });
+  await expect(oi).toHaveAttribute('aria-pressed', 'true');
+  await expect(oi).toBeInViewport();
+  await expect(page.locator('.directory-row').first()).toContainText('OI');
+});
+
+test('旧主题书签直达文章筛选，刷新和前进后退都保留筛选', async ({ page }) => {
+  await openPage(page, '/categories/#tag-63-73');
+  await expect(page).toHaveURL(/\/articles\/#tag-63-73$/);
+  const filter = (name: string) => page.getByRole('button', { name, exact: true });
+  await expect(filter('CS')).toHaveAttribute('aria-pressed', 'true');
+  const rows = page.locator('.directory-row');
+  await expect(rows.first()).toBeVisible();
+  await expect(rows.filter({ hasNotText: 'CS' })).toHaveCount(0);
+  await filter('随笔').click();
+  await expect(page).toHaveURL(/\/articles\/#talk$/);
+  await page.reload();
+  await expect(filter('随笔')).toHaveAttribute('aria-pressed', 'true');
+  await page.goBack();
+  await expect(filter('CS')).toHaveAttribute('aria-pressed', 'true');
+  await page.goForward();
+  await expect(filter('随笔')).toHaveAttribute('aria-pressed', 'true');
+  await filter('全部').click();
+  await expect(page).toHaveURL(/\/articles\/$/);
+  await expect(filter('全部')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('顶栏搜索悬停展开，点击后在原位显示下拉结果', async ({ page, isMobile }) => {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('/article-titles.json')) requests.push(request.url());
+  });
+  await openPage(page, '/');
+  const trigger = page.getByRole('button', { name: '搜索文章' });
+  const field = page.locator('.search-field');
+  const input = page.getByRole('combobox', { name: '搜索文章标题' });
+  const results = page.getByRole('listbox', { name: '匹配文章' });
+  const width = () => field.evaluate((element) => element.clientWidth);
+  const collapsed = await width();
+  if (!isMobile) {
+    await trigger.hover();
+    await expect.poll(width).toBeGreaterThan(collapsed + 80);
+    await expect(input).toBeVisible();
+    await expect(input).not.toBeFocused();
+    await expect(results).toBeHidden();
+    await page.mouse.move(0, 0);
+    await expect.poll(width).toBe(collapsed);
+    await trigger.hover();
+  }
+  expect(requests).toHaveLength(0);
+  if (isMobile) await trigger.tap();
+  else await input.click();
+  await expect(input).toBeFocused();
+  await expect(results.getByRole('option').first()).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect.poll(width).toBeGreaterThan(collapsed + 80);
+  const box = (await field.boundingBox())!;
+  const list = (await results.boundingBox())!;
+  expect(list.y).toBeGreaterThanOrEqual(box.y + box.height);
+  expect(list.y - box.y - box.height).toBeLessThan(32);
+  expect(list.x).toBeGreaterThanOrEqual(0);
+  expect(list.x + list.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  if (!isMobile) expect(Math.abs(list.x + list.width - box.x - box.width)).toBeLessThan(2);
+  await page.getByRole('button', { name: '切换主题' }).click();
+  await expect(results).toBeHidden();
+  await expect.poll(width).toBe(collapsed);
+  await page.keyboard.press('/');
+  await expect(input).toBeFocused();
+  await page.getByRole('button', { name: '关闭搜索' }).click();
+  await expect.poll(width).toBe(collapsed);
+  expect(requests).toHaveLength(1);
+});
+
+test('标题搜索延迟加载，支持键盘、中文和子章节直达', async ({ page, isMobile }) => {
+  await openPage(page, '/');
+  const search = page.getByRole('combobox', { name: '搜索文章标题' });
+  const menu = page.getByRole('button', { name: '切换菜单' });
+  if (isMobile) await menu.tap();
+  await page.keyboard.press('Control+k');
+  await expect(search).toBeFocused();
+  if (isMobile) await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await search.dispatchEvent('keydown', { key: 'Escape', isComposing: true });
+  await expect(search).toBeFocused();
+  await search.fill('no-such-subject');
+  await expect(page.getByText('没有匹配的文章，试试其他关键词。')).toBeVisible();
+  await search.fill('C++');
+  await expect(page.getByRole('option').first()).toHaveAttribute('aria-selected', 'true');
+  await search.press('ArrowDown');
+  await expect(page.getByRole('option').nth(1)).toHaveAttribute('aria-selected', 'true');
+  await search.press('Escape');
+  await expect(search).toBeHidden();
+  await expect(page.getByRole('button', { name: '搜索文章' })).toBeFocused();
+  await page.keyboard.press('/');
+  await expect(search).toHaveValue('');
+  await search.fill('并查集');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/disjoint-set-union\/$/);
+  await expect(page.locator('.modern-article-hero h1')).toContainText('并查集');
+  await page.getByRole('button', { name: '搜索文章' }).click();
+  await search.fill('printf');
+  await page.getByRole('option').first().click();
+  await expect(page.locator('.modern-article-hero h1')).toContainText('printf');
+});
+
+test('文章归档按主题过滤，紧凑视图不改变结果', async ({ page }) => {
+  await openPage(page, '/articles/');
+  const rows = page.locator('.directory-row');
+  const total = await rows.count();
+  expect(total).toBeGreaterThan(1);
+  await page.getByRole('button', { name: 'Web', exact: true }).click();
+  await expect(rows.first()).toContainText('Web');
+  const filtered = await rows.count();
+  expect(filtered).toBeLessThan(total);
+  const compact = page.getByRole('button', { name: '紧凑列表' });
+  await compact.click();
+  await expect(rows.locator('p, img')).toHaveCount(0);
+  await expect(rows).toHaveCount(filtered);
+  await compact.click();
+  await expect(rows.locator('p').first()).toBeVisible();
+  await expect(rows.locator('img').first()).toHaveAttribute('src', '/illustrations/response.svg');
+  await page.getByRole('button', { name: '全部', exact: true }).click();
+  await expect(rows).toHaveCount(total);
+});
+
+test('文章归档按文章配图，保留正文分段且图片和标签不遮住标题', async ({ page, isMobile }) => {
+  await useStoredTheme(page);
+  await openPage(page, '/articles/');
+  const rows = page.locator('.directory-row');
+  const sample = rows.filter({ hasText: 'C++随机化算法' });
+  await expect(sample.locator('.archive-opening p').first()).toContainText('随机化，就是在程序');
+  await expect(sample.locator('.archive-opening p').nth(1)).toContainText('例如，给定数组');
+  await expect(sample.locator('time')).toHaveAttribute('datetime', '2026-11-19');
+  await expect(sample).toHaveAccessibleName('C++随机化算法');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.directory-header h1')).toHaveText('Article Archive');
+  await expect(page.locator('.page-backdrop, .directory-header img')).toHaveCount(0);
+  await expect(sample.locator('.article-cover img')).toHaveAttribute(
+    'src',
+    '/illustrations/random-pivot.svg',
+  );
+  await expect(sample.locator('h2')).toHaveCSS('font-family', /Youngkx Sans SC/);
+  await expect(sample.locator('h2')).toHaveCSS('font-weight', '700');
+  for (const width of isMobile ? [390, 320, 740] : [1440, 1024, 768]) {
+    await page.setViewportSize({ width, height: isMobile ? 844 : 900 });
+    const failures = await rows.evaluateAll((links) =>
+      links
+        .filter((link) => {
+          const rect = (selector: string) => link.querySelector(selector)!.getBoundingClientRect();
+          const title = rect('h2');
+          const overlaps = (box: DOMRect) =>
+            box.right > title.left &&
+            box.left < title.right &&
+            box.bottom > title.top &&
+            box.top < title.bottom;
+          return (
+            link.scrollWidth > link.clientWidth + 1 ||
+            (link.querySelector('.article-cover') !== null && overlaps(rect('.article-cover'))) ||
+            overlaps(rect('time')) ||
+            overlaps(rect('.archive-tags'))
+          );
+        })
+        .map((link) => link.getAttribute('href')),
+    );
+    expect(failures, '归档宽度 ' + width).toEqual([]);
+  }
+  await sample.click();
+  await expect(page.locator('.article-illustration')).toHaveAttribute(
+    'src',
+    '/illustrations/random-pivot.svg',
+  );
+  for (const selector of ['.modern-article-hero h1', '.modern-article-content h2']) {
+    const heading = page.locator(selector).first();
+    await expect(heading).toHaveCSS('font-family', /Youngkx Sans SC/);
+    await expect(heading).toHaveCSS('font-weight', '700');
+  }
+});
+
+test('首页和内页导航一致，手机菜单支持键盘退出', async ({ page }) => {
+  await openPage(page, '/');
+  const menu = page.getByRole('button', { name: '切换菜单' });
+  const nav = page.getByRole('navigation', { name: '主导航' });
+  for (const [name, url] of [
+    ['Articles', 'articles'],
+    ['About', 'about'],
+    ['Home', '#top'],
+  ]) {
+    if (await menu.isVisible()) {
+      await expect(nav).toBeHidden();
+      await menu.click();
+      await expect(nav).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeFocused();
+      await menu.click();
+    }
+    await expect(nav.getByRole('link')).toHaveText(['Home', 'Articles', 'Links', 'Repo', 'About']);
+    await nav.getByRole('link', { name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp('/' + url + (url[0] === '#' ? '' : '/') + '$'));
+    await expect(page.locator('.nav-links [aria-current]')).toHaveText(name);
+    await expect(page.locator('.menu')).toHaveAttribute('aria-expanded', 'false');
+  }
+});
+
+test('首页常见宽度下插画与文字不重叠，页面无水平溢出', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openPage(page, '/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 375, 430, 760, 768, 901, 1024, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    const { gap, overflow } = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const art = box('.intro-art');
+      const gap =
+        window.innerWidth <= 760
+          ? art.top - box('.intro-actions').bottom
+          : art.left - box('.intro-copy .period').right;
+      return { gap, overflow: document.documentElement.scrollWidth - window.innerWidth };
+    });
+    expect(gap, String(width)).toBeGreaterThan(0);
+    expect(overflow, String(width)).toBeLessThan(2);
+  }
 });
 
 test('首页友链卡片进入独立目录页', async ({ page }) => {
@@ -186,16 +524,15 @@ test('首页友链卡片进入独立目录页', async ({ page }) => {
   });
   await openPage(page, '/#interactive-cards');
 
-  const carousel = page.getByRole('region', { name: '站点入口' });
-  await carousel.press('End');
-  await carousel.press('ArrowLeft');
   const linksCard = page.getByRole('link', { name: '打开友链' });
   await expect(linksCard).toHaveAttribute('href', '/links/');
   await expect(linksCard).toBeInViewport({ ratio: 0.9 });
   await linksCard.click();
 
   await expect(page).toHaveURL(/\/links\/$/, { timeout: 5_000 });
-  await expect(page.getByRole('heading', { name: 'Links 友链', exact: true })).toBeVisible();
+  await expect(page).toHaveTitle('Links | Youngkx');
+  await expect(page.getByRole('heading', { level: 1, name: 'Links', exact: true })).toBeVisible();
+  await expect(page.locator('.page-backdrop')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Contact Me' })).toBeVisible();
   await expect(page.getByText('朋友们的网站与博客。')).toHaveCount(0);
   await expect(page.getByRole('link', { name: '申请友链' })).toHaveCount(0);
@@ -418,7 +755,7 @@ test('友链管理页能直接新增友链并保存发布', async ({ page }, tes
   await expect(page.getByText('已保存更改。发布请求未确认')).toBeVisible();
 });
 
-test('主题切换保留粒子幕并快速应用新主题', async ({ page }) => {
+test('主题切换不显示粒子幕并记住主题', async ({ page }) => {
   await useStoredTheme(page);
   await openPage(page, '/articles/');
 
@@ -429,20 +766,18 @@ test('主题切换保留粒子幕并快速应用新主题', async ({ page }) => 
   await expect(themeToggle).toBeInViewport({ ratio: 1 });
   await expect(page.locator('footer .theme-toggle')).toHaveCount(0);
   if (mobile) {
-    await expect(header).toHaveCSS('background-color', 'rgba(8, 9, 13, 0.58)');
     await expect(page.locator('.status-bar-background')).toHaveCSS(
       'background-color',
       'rgb(8, 9, 13)',
     );
   }
   await themeToggle.click();
-  await expect(page.locator('.site-transition--theme')).toBeVisible();
-  await expect.poll(() => page.locator('html').getAttribute('data-theme')).toBe('light');
-  await expect(page.locator('.site-transition')).toHaveCount(0, { timeout: 1_300 });
-  const lightBackground = 'rgb(243, 241, 235)';
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('.site-transition, .site-transition-canvas')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('youngkx-theme'))).toBe('light');
+  const lightBackground = 'rgb(247, 247, 250)';
   await expect(page.locator('body')).toHaveCSS('background-color', lightBackground);
   if (mobile) {
-    await expect(header).toHaveCSS('background-color', 'rgba(243, 241, 235, 0.64)');
     await expect(page.locator('.status-bar-background')).toHaveCSS(
       'background-color',
       lightBackground,
@@ -450,7 +785,7 @@ test('主题切换保留粒子幕并快速应用新主题', async ({ page }) => 
     await menu.click();
     await expect(header.locator('.header-nav-panel')).toHaveCSS(
       'background-color',
-      lightBackground,
+      'rgb(255, 255, 255)',
     );
   }
   await expect(page.getByRole('heading', { level: 1, name: 'Article Archive' })).toBeVisible();
@@ -459,84 +794,9 @@ test('主题切换保留粒子幕并快速应用新主题', async ({ page }) => 
   ).toHaveCount(0);
 });
 
-test('站内导航直接打开目标页面', async ({ page }, testInfo) => {
-  const desktop = testInfo.project.name.startsWith('desktop');
-  if (desktop) await page.setViewportSize({ width: 901, height: 900 });
-  await useStoredTheme(page);
-  await openPage(page, '/');
-
-  const mainNav = page.getByRole('navigation', { name: '主导航' });
-  const resourceNav = page.getByRole('navigation', { name: '资源导航' });
-  const menu = page.getByRole('button', { name: '切换菜单', exact: true });
-  const articleArchive = resourceNav.getByRole('link', { name: 'Article Archive', exact: true });
-  const topicArchive = resourceNav.getByRole('link', { name: 'Topic Archive', exact: true });
-  const getDesktopHeaderPositions = () =>
-    page.locator('.nav').evaluate(async (header) => {
-      await document.fonts.ready;
-      return Array.from(
-        header.querySelectorAll('.brand, .nav-links a:first-child, .resource-nav a'),
-        (link) => {
-          const { x, y } = link.getBoundingClientRect();
-          return { x, y };
-        },
-      );
-    });
-  const expectResourceNav = async () => {
-    if (await menu.isVisible()) {
-      await expect(menu).toHaveAttribute('aria-expanded', 'false');
-      await expect(resourceNav).toBeHidden();
-      await expect(mainNav).toBeVisible({ visible: new URL(page.url()).pathname === '/' });
-      await menu.click();
-    }
-    await expect(resourceNav.getByRole('link')).toHaveText([
-      'Article Archive',
-      'Topic Archive',
-      'Links',
-      'Repo',
-    ]);
-    for (const link of await resourceNav.getByRole('link').all()) {
-      await expect(link).toBeInViewport({ ratio: 1 });
-    }
-  };
-
-  await expectResourceNav();
-  const homePositions = desktop ? await getDesktopHeaderPositions() : null;
-  const homeNavEnd = desktop
-    ? await mainNav.getByRole('link', { name: 'Topics', exact: true }).boundingBox()
-    : null;
-  await articleArchive.click();
-  await expect(page).toHaveURL(/\/articles\/$/);
-  await expect(page).toHaveTitle('Article Archive | Youngkx');
-  await expect(page.getByRole('heading', { level: 1, name: 'Article Archive' })).toBeVisible();
-  await expectResourceNav();
-  await expect(mainNav.getByRole('link')).toHaveText(['Home']);
-  await expect(mainNav.getByRole('link', { name: 'Home', exact: true })).toBeVisible();
-  await expect(articleArchive).toHaveAttribute('aria-current', 'page');
-  if (homePositions) {
-    await expect.poll(getDesktopHeaderPositions).toEqual(homePositions);
-    const toggle = await page.getByRole('button', { name: '切换主题' }).boundingBox();
-    const archive = await articleArchive.boundingBox();
-    expect(toggle!.x).toBeGreaterThan(homeNavEnd!.x + homeNavEnd!.width);
-    expect(toggle!.x + toggle!.width).toBeLessThan(archive!.x);
-  }
-
-  await topicArchive.click();
-  await expect(page.locator('.site-transition')).toHaveCount(0);
-  await expect(page).toHaveURL(/\/categories\/$/, { timeout: 5_000 });
-  await expect(page).toHaveTitle('Topic Archive | Youngkx');
-  await expect(page.getByRole('heading', { level: 1, name: 'Topic Archive' })).toBeVisible();
-  await expect(page.locator('.site-transition')).toHaveCount(0);
-  await expectResourceNav();
-  await expect(mainNav.getByRole('link')).toHaveText(['Home']);
-  await expect(topicArchive).toHaveAttribute('aria-current', 'page');
-  await expect(articleArchive).not.toHaveAttribute('aria-current', 'page');
-  if (homePositions) await expect.poll(getDesktopHeaderPositions).toEqual(homePositions);
-  await expect(page.locator('.global-particle-scene, .home-ascii-background')).toHaveCount(0);
-});
-
 test('内页的 Sticker Peel Logo 可以返回首页', async ({ page }) => {
   await useStoredTheme(page);
-  await page.goto('/categories/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/articles/', { waitUntil: 'domcontentloaded' });
 
   const brand = page.getByRole('link', { name: 'Youngkx Blog 首页' });
   await expect(brand).toHaveAttribute('data-sticker-peel', '');
@@ -548,7 +808,7 @@ test('内页的 Sticker Peel Logo 可以返回首页', async ({ page }) => {
 
 test('贴纸 Logo 跟随鼠标和触点从四个方向卷边', async ({ page, context }, testInfo) => {
   await useStoredTheme(page);
-  await page.goto('/categories/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/articles/', { waitUntil: 'domcontentloaded' });
   const brand = page.getByRole('link', { name: 'Youngkx Blog 首页' });
   await expect(brand).toHaveAttribute('data-sticker-peel', '');
   const canvas = brand.locator('canvas');
@@ -612,149 +872,42 @@ test('文章代码块能够识别语言并复制', async ({ page }) => {
   await copyButton.click();
   await expect(copyButton).toContainText('已复制');
 });
-
-test('首页固定为暗色，并在减少动态效果时使用静态 Logo', async ({ page }) => {
-  await useStoredTheme(page, 'light');
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-
-  const brand = page.getByRole('link', { name: 'Youngkx Blog 首页' });
-  await expect(brand).toHaveAttribute('data-sticker-peel', '');
-  const largeLogo = page.locator('.electric-logo');
-  await expect(largeLogo).toHaveAttribute('data-electric-logo', '');
+test('长文目录追踪当前标题，移动端浮层可关闭', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(brand.locator('canvas')).toHaveCount(0);
-  await expect(largeLogo.locator('canvas')).toHaveCount(0);
-  await expect(page.locator('.tech-text canvas')).toBeHidden();
-
-  await expect(page.locator('.theme-toggle')).toHaveCount(0);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('.home-page')).toHaveCSS('background-color', 'rgb(8, 9, 13)');
-  await expect(page.locator('#topics')).toHaveCSS('color', 'rgb(232, 234, 242)');
-  await expect(page.locator('.home-lighting, .side-rays, .home-topics-region')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: '更多文章', exact: true })).toHaveAttribute(
-    'href',
-    '/articles/',
-  );
-  await expect(page.locator('.site-transition')).toHaveCount(0);
-  await expect(brand).toBeVisible();
-  expect(await brand.evaluate((link) => getComputedStyle(link, '::before').maskImage)).toContain(
-    '/youngkx-logo.webp',
-  );
-  await expect(page.getByRole('heading', { level: 1, name: 'Youngkx Blog' })).toBeInViewport();
-  const carousel = page.getByRole('region', { name: '站点入口' });
-  await expect(carousel).toHaveAttribute('data-renderer', 'poster');
-  await carousel.getByRole('button', { name: '下一张卡片' }).click();
-  await expect(carousel.getByRole('link', { name: '浏览文章主题' })).toBeInViewport({
-    ratio: 0.9,
-  });
-  await expect(carousel.locator('.flex-carousel__reel').first()).toHaveCSS(
-    'transition-duration',
-    '0s',
-  );
-});
-
-test('首页滚动时横线跟随当前版块', async ({ page }) => {
-  await useStoredTheme(page);
-  await openPage(page, '/');
-
-  const nav = page.getByRole('navigation', { name: '主导航' });
-  const underline = nav.locator('.home-nav-underline');
-  await expect(underline).toBeVisible();
-
-  for (const [id, label] of [
-    ['top', 'Home'],
-    ['interactive-cards', 'Cards'],
-    ['posts', 'Articles'],
-    ['topics', 'Topics'],
-    ['interactive-cards', 'Cards'],
-    ['top', 'Home'],
-  ]) {
-    await page
-      .locator(`#${id}`)
-      .evaluate((section) => section.scrollIntoView({ behavior: 'instant' }));
-    const current = nav.locator('a[aria-current="location"]');
-    await expect(current).toHaveText(label);
-    await expect
-      .poll(async () => {
-        const line = await underline.boundingBox();
-        const text = await current.locator('span').boundingBox();
-        if (!line || !text) return Infinity;
-        return Math.max(
-          Math.abs(line.x - text.x),
-          Math.abs(line.y - (text.y + text.height + 6)),
-          Math.abs(line.width - text.width),
-        );
-      })
-      .toBeLessThan(2);
+  await page.goto('/2026/11/19/cpp-randomization/');
+  await page.evaluate(() => document.fonts.ready);
+  const headings = page.locator('.modern-article-content :is(h2,h3)');
+  await expect(page.locator('.modern-toc a').first()).toHaveAttribute('aria-current', 'location');
+  const target = headings.nth(5);
+  await target.evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  const active = page.locator('.modern-toc [aria-current]');
+  await expect(active).toHaveAttribute('href', '#' + (await target.getAttribute('id')));
+  const button = page.locator('.article-toc-toggle');
+  if (await button.isVisible()) {
+    await button.click();
+    await expect(active).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toBeFocused();
+    if ((page.viewportSize()?.width ?? 0) <= 900) {
+      await button.click();
+      await page.getByRole('button', { name: '关闭目录' }).click();
+      await expect(button).toBeFocused();
+      await button.click();
+      await page.locator('.modern-toc a').nth(2).click();
+      await expect(button).toHaveAttribute('aria-expanded', 'false');
+      await expect(active).toHaveAttribute(
+        'href',
+        '#' + (await headings.nth(2).getAttribute('id')),
+      );
+      await expect
+        .poll(() =>
+          headings.nth(2).evaluate((el) => {
+            const bar = document.querySelector('.modern-article-tools')!;
+            return el.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+          }),
+        )
+        .toBeGreaterThan(0);
+    }
   }
-});
-
-test('Cards 导航越过首屏且手机菜单保持可用', async ({ page }, testInfo) => {
-  await useStoredTheme(page);
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('link', { name: 'Youngkx Blog 首页' })).toHaveAttribute(
-    'data-sticker-peel',
-    '',
-  );
-
-  const mobile = testInfo.project.name.startsWith('mobile');
-  const menu = page.getByRole('button', { name: '切换菜单' });
-  const mainNav = page.getByRole('navigation', { name: '主导航' });
-  const interactiveCardsLink = mainNav.getByRole('link', {
-    name: 'Cards',
-    exact: true,
-  });
-  await expect(interactiveCardsLink).toBeVisible();
-  await expect(mainNav.getByRole('link')).toHaveText(['Home', 'Cards', 'Articles', 'Topics']);
-
-  if (mobile) {
-    const links = await mainNav.getByRole('link').all();
-    const linkBoxes = await Promise.all(links.map((link) => link.boundingBox()));
-    expect(new Set(linkBoxes.map((box) => box?.y)).size).toBe(1);
-    for (const link of links) await expect(link).toBeInViewport({ ratio: 1 });
-    const resources = page.getByRole('navigation', { name: '资源导航' });
-    await expect(resources).toBeHidden();
-    await menu.click();
-    await expect(menu).toHaveAttribute('aria-expanded', 'true');
-    await expect(resources).toBeVisible();
-    const menuBox = await page.locator('.header-nav-panel').boundingBox();
-    const viewport = page.viewportSize();
-    expect(menuBox).not.toBeNull();
-    expect(viewport).not.toBeNull();
-    expect(menuBox?.width ?? Infinity).toBeLessThan(260);
-    expect(menuBox?.height ?? Infinity).toBeLessThan(240);
-    expect((menuBox?.x ?? 0) + (menuBox?.width ?? 0) / 2).toBeGreaterThan(
-      (viewport?.width ?? 0) / 2,
-    );
-    expect((viewport?.width ?? 0) - ((menuBox?.x ?? 0) + (menuBox?.width ?? 0))).toBeLessThan(24);
-    expect(menuBox?.y ?? 0).toBeGreaterThan(50);
-  }
-
-  await page.evaluate(() => window.scrollTo({ top: 650, behavior: 'instant' }));
-  await interactiveCardsLink.click();
-  await expect(page).toHaveURL(/#interactive-cards$/);
-  if (mobile) {
-    await expect(menu).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.getByRole('navigation', { name: '资源导航' })).toBeHidden();
-  }
-  await expect
-    .poll(() =>
-      page
-        .locator('#interactive-cards')
-        .evaluate((element) => Math.abs(element.getBoundingClientRect().top)),
-    )
-    .toBeLessThan(3);
-  await expect(page.getByRole('heading', { level: 2, name: 'Cards' })).toBeInViewport();
-
-  await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(page).toHaveURL(/#interactive-cards$/);
-  await expect(page.getByRole('heading', { level: 2, name: 'Cards' })).toBeInViewport();
-  await expect(page.getByRole('region', { name: 'Cards', exact: true })).toBeInViewport();
-  await expect
-    .poll(() =>
-      page
-        .locator('#interactive-cards')
-        .evaluate((element) => Math.abs(element.getBoundingClientRect().top)),
-    )
-    .toBeLessThan(3);
 });

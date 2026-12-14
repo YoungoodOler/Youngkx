@@ -15,17 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: absoluteUrl('/categories/'),
-      lastModified: latestUpdate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
       url: absoluteUrl('/links/'),
       lastModified: latestUpdate,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
+    { url: absoluteUrl('/about/'), changeFrequency: 'monthly', priority: 0.5 },
     {
       url: absoluteUrl('/repo/'),
       changeFrequency: 'weekly',

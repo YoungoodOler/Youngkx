@@ -1,0 +1,51 @@
+/* Card spotlight: rows glow where the pointer is, fill and border both. */
+:is(.directory-row, .repo-file-row) {
+  position: relative;
+  isolation: isolate;
+}
+
+:is(.directory-row, .repo-file-row)::before,
+:is(.directory-row, .repo-file-row)::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+:is(.directory-row, .repo-file-row)::before {
+  inset: 0;
+  background: radial-gradient(
+    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--accent) 13%, transparent),
+    transparent 65%
+  );
+}
+
+.directory-row::after {
+  inset: -1px;
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--accent) 75%, transparent),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+:is(.directory-row, .repo-file-row):hover {
+  background: transparent;
+}
+
+:is(.directory-row, .repo-file-row):is(:hover, :focus-visible)::before,
+.directory-row:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}

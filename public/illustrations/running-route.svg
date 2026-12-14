@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#171832" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#171832" stroke="none"/></pattern>
+  <clipPath id="map"><rect x="-74" y="-132" width="148" height="264" rx="17"/></clipPath>
+</defs>
+<g transform="translate(383 174) rotate(17)">
+  <rect x="-78" y="-140" width="174" height="290" rx="28" fill="#171832"/>
+  <rect x="-87" y="-145" width="174" height="290" rx="28" fill="#ffcd86"/>
+  <g clip-path="url(#map)" stroke="none">
+    <rect x="-74" y="-132" width="148" height="264" fill="#ffeab9"/>
+    <path d="m-74-132 67 0-8 88-59 22Zm81 163 82-24v128H-6Z" fill="#8cc5ae"/>
+    <path d="M24-141V130M-73-96 74-70M-85-11H90M-103 100 98 30M-28-140V120" stroke="white" stroke-width="14"/>
+    <path d="M-67 97-31 84-31-2 44-2 44-74" stroke="#e83132" stroke-width="9" stroke-dasharray="15 14"/>
+  </g>
+  <rect x="-74" y="-132" width="148" height="264" rx="17" stroke-width="4"/>
+  <path d="M-17-119H17M-18 119H18" stroke-width="9"/>
+</g>
+<g transform="translate(479 85) rotate(12)"><path d="M0 61C-12 41-48 15-48-12a48 48 0 0 1 96 0C48 15 12 41 0 61Z" fill="#ff553b"/><circle cy="-12" r="19" fill="#fff6da"/></g>
+<path d="M61 218h99M78 188h61M66 246h27" stroke="#fff1dc" stroke-width="6"/>
+<g transform="translate(268 228) rotate(-13)">
+  <path d="M-155 27Q-154-30-128-75L-113-81Q-72-41-39-51L-13-90 12-85Q42-26 109-11L157 3Q183 11 173 46Q163 70 86 74L-140 71Q-169 62-155 27Z" fill="#ff6648"/>
+  <path d="M-154 16Q-99 6-98-44L-55-35-87 38-150 38Z" fill="#ec3e2a"/>
+  <path d="M-148-22-101-5-108 16-155 16Z" fill="url(#dot)" stroke="none"/>
+  <path d="m-73 26 57-65 29 12-53 62Zm56 1 41-47 28 11-33 43Z" fill="#fff2d4" stroke-width="4"/>
+  <path d="m-7-63 33-5M8-45l34-4m-13 22 35-5" stroke="#fff6d9" stroke-width="9"/>
+  <path d="M-157 22Q-92 12-25 33Q36 50 105 35Q151 25 177 18L180 44Q164 76 75 78L-42 68-134 72Q-174 68-157 22Z" fill="#fff1cd"/>
+  <path d="M-143 52H-68M-26 54Q54 70 126 50" stroke-width="5"/>
+</g>
+<path transform="translate(168 99) scale(0.95)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(202 71) scale(0.42)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(555 213) scale(0.85)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#ffcf73" stroke="none"/>
+</svg>

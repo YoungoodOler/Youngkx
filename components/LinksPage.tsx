@@ -7,7 +7,7 @@ import {
   createDefaultFriendLinksPayload,
   friendLinksPath,
   friendLinksRevision,
-  friendLinksTitleParts,
+  friendLinksTitle,
   organizeFriendLinks,
   validateUsefulLinksPayload,
   type UsefulLinksPayload,
@@ -15,7 +15,7 @@ import {
 import { useAdminSession } from './AdminSession';
 import ArticleInteractions from './ArticleInteractions';
 import SiteFooter from './SiteFooter';
-import PageBackdrop from './PageBackdrop';
+import DirectoryHeader from './DirectoryHeader';
 import SiteHeader from './SiteHeader';
 
 const contactEmails = ['ykx756474427@outlook.com', 'ykx756474427@gmail.com'];
@@ -52,17 +52,8 @@ export default function LinksPage() {
 
   return (
     <main className="categories-page links-page">
-      <PageBackdrop />
       <SiteHeader />
-
-      <section className="categories-hero directory-hero shell">
-        <div className="resource-hero-enter">
-          <h1 className="resource-hero-title">
-            {friendLinksTitleParts[0]}{' '}
-            <span className="directory-hero-title-line">{friendLinksTitleParts[1]}</span>
-          </h1>
-        </div>
-      </section>
+      <DirectoryHeader page="links" title={friendLinksTitle} />
 
       <ArticleInteractions
         articlePath={friendLinksPath}

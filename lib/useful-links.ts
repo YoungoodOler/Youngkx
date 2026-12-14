@@ -9,8 +9,7 @@ import {
 export * from './useful-links-schema';
 
 export const friendLinksPath = '/links/';
-export const friendLinksTitleParts = ['Links', '友链'] as const;
-export const friendLinksTitle = friendLinksTitleParts.join(' ');
+export const friendLinksTitle = 'Links';
 
 export const friendLinkTiers = [
   { id: 'youngkx', title: 'Youngkx' },

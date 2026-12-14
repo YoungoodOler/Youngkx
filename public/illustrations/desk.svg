@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none" stroke="#112438" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" stroke="none" fill="#112438"/>
+    </pattern>
+    <path id="star" d="M0-27Q3-4 22 0Q3 4 0 27Q-3 4-22 0Q-3-4 0-27Z" stroke="none"/>
+  </defs>
+
+  <!-- Code bubble -->
+  <g transform="translate(144 118) rotate(-10)">
+    <path d="M-59 11V-16Q-59-40-32-40H34Q59-40 59-16V11Q59 29 42 33L48 55 14 34H-33Q-59 34-59 11Z" fill="#80e4bd"/>
+    <path d="M-47-15Q-47-29-33-29H-16" stroke="#e6ffec" stroke-width="4"/>
+    <path d="m-23-15-15 12 15 12M23-15 38-3 23 9M6-22-6 16" stroke-width="8"/>
+  </g>
+  <use href="#star" transform="translate(519 75) scale(1.12)" fill="#ffca4b"/>
+  <use href="#star" transform="translate(552 42) scale(.52)" fill="#73beff"/>
+  <use href="#star" transform="translate(122 193) scale(.66)" fill="#ffca4b"/>
+  <path d="m69 74-17-8m33-10L74 36" stroke="#6dbfff"/>
+
+  <!-- Desk -->
+  <rect x="29" y="361" width="582" height="25" rx="12.5" fill="#e69550"/>
+  <rect x="29" y="359" width="582" height="18" rx="9" fill="#ffd48a" stroke-width="4"/>
+  <path d="M60 366H131M148 366H168M494 366H576" stroke="#fff5d0" stroke-width="4"/>
+
+  <!-- Mug -->
+  <path d="M78 265C55 245 92 238 74 216M100 263C88 250 110 241 104 230" stroke="#90bcd2" stroke-width="5"/>
+  <path d="M68 295C8 274 6 348 70 348L71 331C36 330 34 300 68 311Z" fill="#ff9449"/>
+  <path d="M55 287 60 339C63 366 129 366 132 339L137 287Z" fill="#ffcb50"/>
+  <path d="M129 299 125 327Q121 352 80 349Q110 363 126 343L134 293Z" fill="#fa9247" stroke="none"/>
+  <ellipse cx="96" cy="287" rx="41" ry="12" fill="#fff5d6" stroke-width="5"/>
+  <path d="M67 291C75 282 116 280 125 291Q97 300 67 291Z" stroke-width="3" fill="#754340"/>
+  <path d="M66 306 68 329" stroke="#fff4bd" stroke-width="4"/>
+  <path d="m96 308 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#fff6db" stroke-width="3.5"/>
+
+  <!-- Stacked books -->
+  <path d="M598 358H488Q470 358 470 342Q470 326 488 326H598L595 343Z" fill="#69cba6"/>
+  <path d="M598 351H498Q489 351 489 342Q489 333 498 333H598L594 342Z" fill="#fff5d2" stroke-width="4"/>
+  <path d="M544 340V372L555 364L566 372V340" fill="#ff7451" stroke-width="4"/>
+  <g transform="rotate(-3 545 325)">
+    <path d="M488 325H590Q604 325 604 311Q604 297 590 297H488Z" fill="#ff845c"/>
+    <path d="M488 318H577Q585 318 585 311Q585 304 577 304H488L491 311Z" fill="#fff7d7" stroke-width="4"/>
+  </g>
+
+  <!-- Laptop -->
+  <path d="M214 344H439Q446 344 443 352Q440 360 427 360H214Z" fill="#94badc"/>
+  <path d="M149 227H322Q332 227 335 238L361 359H185Z" fill="#3584cc"/>
+  <path d="M144 227H310Q322 227 324 238L350 359H186Q176 359 173 348L136 240Q133 227 144 227Z" fill="#84c9ff"/>
+  <path d="M155 233H224L174 317 158 269 177 239H153Z" fill="#a8ddff" stroke="none"/>
+  <path d="M279 352 325 277 342 352Z" fill="url(#dots)" opacity=".55" stroke="none"/>
+  <path d="M151 238H204M218 238H227" stroke="#e5f7ff" stroke-width="4"/>
+  <path transform="translate(200 268) skewX(15) scale(.25)" fill="#f3fafc" stroke="none"
+    d="M2 0H69L127 64 187 0H210L127 89 56 12H37L117 99 34 187H52L230 0H256L161 99 250 198H225L146 113 66 198H0L92 99Z"/>
+  <g transform="translate(196 331) rotate(12)" stroke-width="3.4">
+    <circle r="17" fill="#ffce4c"/>
+    <path d="M-6-6v3M5-6v3M-7 4Q0 12 7 4"/>
+  </g>
+</svg>

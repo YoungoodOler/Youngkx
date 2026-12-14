@@ -118,8 +118,12 @@ const worker = {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.hostname === 'youngkx.cn') {
-      url.hostname = 'www.youngkx.cn';
+    const oldArchive = ['/categories', '/categories/', '/categories/index.html'].includes(
+      url.pathname,
+    );
+    if (url.hostname === 'youngkx.cn' || oldArchive) {
+      if (url.hostname === 'youngkx.cn') url.hostname = 'www.youngkx.cn';
+      if (oldArchive) url.pathname = '/articles/';
       return Response.redirect(url.toString(), 308);
     }
 

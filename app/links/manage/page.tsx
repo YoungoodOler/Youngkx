@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import LinksManager from '@/components/LinksManager';
+import './manager.css';
 import '../links.css';
 
 export const metadata: Metadata = {

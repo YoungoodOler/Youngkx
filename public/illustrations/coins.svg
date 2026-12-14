@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#171832" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-7 320 180)">
+  <g transform="translate(158 95)">
+  <circle cy="8" r="58" fill="#a74929"/><circle r="58" fill="#ffb643"/>
+  <circle r="45" stroke-width="4" stroke="#c77d31"/>
+  <path d="M-45-27A53 53 0 0 1 0-53" stroke-width="5" stroke="#fffddd"/>
+  <text x="0" y="22" fill="#43233a" font-size="64" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">4</text>
+</g>
+<g transform="translate(320 95)">
+  <circle cy="8" r="58" fill="#a74929"/><circle r="58" fill="#ffb643"/>
+  <circle r="45" stroke-width="4" stroke="#c77d31"/>
+  <path d="M-45-27A53 53 0 0 1 0-53" stroke-width="5" stroke="#fffddd"/>
+  <text x="0" y="22" fill="#43233a" font-size="64" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">1</text>
+</g>
+<g transform="translate(482 95)">
+  <circle cy="8" r="58" fill="#a74929"/><circle r="58" fill="#ffb643"/>
+  <circle r="45" stroke-width="4" stroke="#c77d31"/>
+  <path d="M-45-27A53 53 0 0 1 0-53" stroke-width="5" stroke="#fffddd"/>
+  <text x="0" y="22" fill="#43233a" font-size="64" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">1</text>
+</g>
+  <g transform="translate(239 245)">
+  <circle cy="8" r="58" fill="#a74929"/><circle r="58" fill="#ffda69"/>
+  <circle r="45" stroke-width="4" stroke="#c77d31"/>
+  <path d="M-45-27A53 53 0 0 1 0-53" stroke-width="5" stroke="#fffddd"/>
+  <text x="0" y="22" fill="#43233a" font-size="64" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">3</text>
+</g>
+<g transform="translate(401 245)">
+  <circle cy="8" r="58" fill="#a74929"/><circle r="58" fill="#ffda69"/>
+  <circle r="45" stroke-width="4" stroke="#c77d31"/>
+  <path d="M-45-27A53 53 0 0 1 0-53" stroke-width="5" stroke="#fffddd"/>
+  <text x="0" y="22" fill="#43233a" font-size="64" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">3</text>
+</g>
+  <path d="M223 95h32m-16-16v32m146-16h32m-16-16v32M304 245h32m-16-16v32" stroke-width="18"/>
+  <path d="M223 95h32m-16-16v32m146-16h32m-16-16v32M304 245h32m-16-16v32" stroke-width="11" stroke="#fff6d5"/>
+  <path d="m466 228 22 23 42-55" stroke-width="29"/><path d="m466 228 22 23 42-55" stroke="#82f0c0" stroke-width="15"/>
+</g><path transform="translate(109 242) scale(1)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(138 217) scale(0.43)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(536 142) scale(0.76)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#ffe48d" stroke="none"/>
+</svg>

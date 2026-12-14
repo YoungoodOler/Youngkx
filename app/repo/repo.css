@@ -4,7 +4,6 @@
   min-height: 100svh;
 }
 .repo-body {
-  padding-top: 126px;
   padding-bottom: 100px;
 }
 .repo-breadcrumb,
@@ -14,6 +13,7 @@
   letter-spacing: 0.12em;
 }
 .repo-breadcrumb {
+  padding-top: 126px;
   display: flex;
   gap: 13px;
   letter-spacing: 0.03em;
@@ -21,24 +21,13 @@
 .repo-breadcrumb a:hover {
   color: var(--accent);
 }
-.repo-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 60px;
-  align-items: center;
-  padding: 48px 0 44px;
-}
-.repo-hero h1,
 .repo-manager-hero h1 {
   max-width: 850px;
   margin: 20px 0;
   overflow-wrap: anywhere;
-}
-.repo-manager-hero h1 {
   font: 400 clamp(54px, 7vw, 100px)/1.03 var(--display);
   letter-spacing: -0.06em;
 }
-.repo-hero p,
 .repo-manager-hero p {
   max-width: 570px;
   margin: 0;
@@ -48,56 +37,37 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-.repo-artwork {
-  display: block;
-  width: 100%;
-  color: var(--accent);
-}
-.repo-summary {
-  display: flex;
-  align-items: center;
-  gap: 42px;
-  padding: 23px 0;
-  border-block: 1px solid var(--line);
-}
 .repo-status {
-  display: inline-flex;
-  gap: 9px;
-  align-items: center;
-  color: var(--accent);
-  font: 11px var(--mono);
+  font: 13px var(--mono);
 }
 .repo-status i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--accent);
 }
-.repo-summary dl {
+.repo-summary {
   display: flex;
-  flex: 1;
-  gap: 40px;
+  flex-wrap: wrap;
+  gap: 10px clamp(18px, 2vw, 36px);
   margin: 0;
+  font: 13px/1.5 var(--mono);
 }
-.repo-summary dl > div {
-  display: grid;
-  gap: 6px;
-}
-.repo-summary dt {
-  color: var(--muted);
-  font: 10px var(--mono);
+.repo-summary > div {
+  display: flex;
+  gap: 9px;
 }
 .repo-summary dd {
+  color: var(--ink);
   margin: 0;
-  font: 12px var(--mono);
 }
-.repo-page svg:not(.repo-artwork) {
+.repo-page svg {
   flex-shrink: 0;
   width: 18px;
   height: 18px;
 }
 .repo-library {
-  padding-top: 68px;
+  padding-top: clamp(30px, 3.4vw, 52px);
 }
 .repo-library-heading,
 .repo-managed-heading {
@@ -670,16 +640,6 @@
   color: color-mix(in srgb, var(--ink) 30%, #bc6573);
 }
 @media (max-width: 1000px) {
-  .repo-hero {
-    grid-template-columns: minmax(0, 1fr) 220px;
-    gap: 28px;
-  }
-  .repo-summary {
-    gap: 22px;
-  }
-  .repo-summary dl {
-    gap: 22px;
-  }
   .repo-file-row,
   .repo-list-head {
     grid-template-columns: minmax(0, 1fr) 82px 112px;
@@ -698,34 +658,42 @@
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 600px) {
-  .repo-body {
-    padding-top: 104px;
-    padding-bottom: 60px;
+@media (max-width: 920px) {
+  .repo-page .directory-details {
+    display: contents;
   }
-  .repo-hero {
-    position: relative;
-    grid-template-columns: 1fr;
-    padding: 40px 0 30px;
-  }
-  .repo-hero h1 {
-    position: relative;
-    z-index: 1;
-  }
-  .repo-hero .repo-artwork {
+  .directory-details .repo-status::after {
     display: none;
   }
+  .repo-status,
   .repo-summary {
-    display: grid;
-    gap: 24px;
-    padding-block: 20px;
+    font-size: 12px;
   }
-  .repo-summary dl {
-    justify-content: space-between;
+  .repo-status {
+    align-self: start;
+    line-height: 1.7;
+  }
+  .repo-summary {
+    grid-column: 1 / -1;
     gap: 12px;
+    justify-content: space-between;
   }
-  .repo-library {
-    padding-top: 44px;
+  .repo-summary > div {
+    gap: 5px;
+  }
+}
+@media (max-width: 480px) {
+  .repo-summary > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+@media (max-width: 600px) {
+  .repo-body {
+    padding-bottom: 60px;
+  }
+  .repo-breadcrumb {
+    padding-top: 104px;
   }
   .repo-library-heading h2 {
     font-size: 44px;

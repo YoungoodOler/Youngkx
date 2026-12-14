@@ -59,9 +59,21 @@ describe('Cloudflare Worker', () => {
     expect(assets.fetch).not.toHaveBeenCalled();
   });
 
+  it.each(['/categories', '/categories/', '/categories/index.html'])(
+    'redirects %s to the article archive, preserving the query',
+    async (path) => {
+      const assets = createAssets();
+      const request = new Request('https://www.youngkx.cn' + path + '?from=test');
+      const response = await worker.fetch(request, createEnv({ assets }));
+      expect(response.status).toBe(308);
+      expect(response.headers.get('location')).toBe('https://www.youngkx.cn/articles/?from=test');
+      expect(assets.fetch).not.toHaveBeenCalled();
+    },
+  );
+
   it('passes www requests directly to the static assets binding', async () => {
     const assets = createAssets();
-    const request = new Request('https://www.youngkx.cn/categories/');
+    const request = new Request('https://www.youngkx.cn/articles/');
     const response = await worker.fetch(request, createEnv({ assets }));
 
     expect(response.status).toBe(200);

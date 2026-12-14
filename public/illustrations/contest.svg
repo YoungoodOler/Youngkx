@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#171832" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="m199 64-89 80-12-6 57-101Zm230-9 65-34 69 114-15 7Z" fill="#93daff" stroke="none"/>
+<g transform="rotate(5 320 176)">
+  <path d="M227 71H145q-3 110 112 115m160-115h78q3 110-112 115" stroke-width="31"/>
+  <path d="M227 71H145q-3 110 112 115m160-115h78q3 110-112 115" stroke-width="17" stroke="#ffc14c"/>
+  <path d="M297 201h46v47l55 35H242l55-35Z" fill="#ffaf36"/>
+  <path d="M205 44h230Q428 221 320 226Q211 221 205 44Z" fill="#ffce51"/>
+  <path d="M374 55h50Q413 203 331 218Q381 179 374 55" stroke="none" fill="#f29330"/>
+  <path d="M232 76q9 75 37 102" stroke="#fff3b1" stroke-width="12"/>
+  <rect x="190" y="30" width="260" height="33" rx="14" fill="#ffe492"/>
+  <text x="320" y="157" fill="#171832" font-size="70" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">OI</text>
+  <rect x="210" y="274" width="220" height="48" fill="#243f55" rx="9"/>
+  <rect x="248" y="286" width="144" height="22" fill="#ffdb64" rx="6" stroke-width="4"/>
+</g>
+<path transform="translate(141 223) scale(1.05)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(509 70) scale(0.65)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/>
+<path d="m111 153-37-20m86 141-35 18m337-45 36 21m53-118 22-18" stroke="#ffdf88" stroke-width="10"/>
+</svg>

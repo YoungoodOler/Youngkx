@@ -22,7 +22,7 @@ const icons: Record<AuthorLinkKind, React.ReactNode> = {
   ),
 };
 
-function LinkIcon({ kind }: { kind: AuthorLinkKind }) {
+export function LinkIcon({ kind }: { kind: AuthorLinkKind }) {
   return (
     <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden>
       {icons[kind]}

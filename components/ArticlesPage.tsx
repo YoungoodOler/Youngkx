@@ -1,55 +1,38 @@
-import type { CSSProperties } from 'react';
-import Link from 'next/link';
 import type { ArticleSummary } from '@/lib/articles';
-import SiteFooter from './SiteFooter';
-import PageBackdrop from './PageBackdrop';
+import DirectoryHeader from './DirectoryHeader';
 import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
+import ArticleIndex from './ArticleIndex';
+import './article-index.css';
 
 export default function ArticlesPage({
   posts,
 }: {
   posts: (ArticleSummary & { opening: string[] })[];
 }) {
+  const firstYear = posts.at(-1)?.date.slice(0, 4);
+  const lastYear = posts[0]?.date.slice(0, 4);
   return (
     <main className="articles-page">
-      <PageBackdrop />
       <SiteHeader />
-
-      <section className="articles-hero directory-hero shell">
-        <div>
-          <h1>
-            Article <span className="directory-hero-title-line">Archive</span>
-          </h1>
-          <p>{posts.length} Entries In The Archive</p>
-        </div>
-        <div className="articles-hero-number">{String(posts.length).padStart(2, '0')}</div>
-      </section>
-
-      <section className="article-directory shell">
-        {posts.map((post, index) => (
-          <Link
-            href={post.href}
-            prefetch={false}
-            className="directory-row"
-            key={post.href}
-            style={{ '--directory-delay': `${Math.min(index, 6) * 35}ms` } as CSSProperties}
-          >
-            <div className="directory-heading">
-              <h2 className="directory-title">{post.title}</h2>
-              <span className="directory-tag">{post.tagLabel}</span>
-            </div>
-            <time className="directory-date" dateTime={post.date}>
-              发布于 {post.dateLabel}
-            </time>
-            <div className="directory-opening">
-              {post.opening.map((paragraph, paragraphIndex) => (
-                <p key={paragraphIndex}>{paragraph}</p>
-              ))}
-            </div>
-          </Link>
-        ))}
-      </section>
-
+      <DirectoryHeader page="articles" title="Article Archive">
+        <span>文章归档</span>
+        {firstYear && (
+          <span className="archive-years">
+            {firstYear === lastYear ? firstYear : firstYear + ' – ' + lastYear}
+          </span>
+        )}
+        <span className="archive-total">{posts.length} 篇</span>
+      </DirectoryHeader>
+      <ArticleIndex
+        posts={posts.map(({ href, date, title, tags, opening }) => ({
+          href,
+          date,
+          title,
+          tags,
+          opening: opening.slice(0, 3),
+        }))}
+      />
       <SiteFooter backHref="/#top" backLabel="返回首页 ↗" />
     </main>
   );

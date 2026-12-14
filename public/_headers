@@ -1,6 +1,9 @@
 /_next/static/*
   Cache-Control: public, max-age=31556952, immutable
 
+/signal/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /avatar.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { m, useScroll, useSpring } from 'framer-motion';
+import Icon from './Icon';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ArticleRecord } from '@/lib/articles';
@@ -8,7 +8,6 @@ import { getTagTitle } from '@/lib/tag-titles';
 import ArticleAuthorCard from './ArticleAuthorCard';
 import ArticleInteractions from './ArticleInteractions';
 import SiteFooter from './SiteFooter';
-import PageBackdrop from './PageBackdrop';
 import SiteHeader from './SiteHeader';
 
 type TocItem = { id: string; text: string; level: number };
@@ -144,11 +143,18 @@ async function copyText(text: string) {
   }
 }
 
-export default function ArticleView({ article }: { article: ArticleRecord }) {
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
+export default function ArticleView({
+  article,
+  illustration,
+}: {
+  article: ArticleRecord;
+  illustration?: string;
+}) {
   const contentRef = useRef<HTMLElement>(null);
   const [toc, setToc] = useState<TocItem[]>([]);
+  const tocRef = useRef<HTMLElement>(null);
+  const tocButton = useRef<HTMLButtonElement>(null);
+  const [activeHeading, setActiveHeading] = useState('');
   const [tocOpen, setTocOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const articleMarkup = useMemo(() => ({ __html: article.content }), [article.content]);
@@ -165,6 +171,9 @@ export default function ArticleView({ article }: { article: ArticleRecord }) {
     const headings = [
       ...(contentRef.current?.querySelectorAll<HTMLHeadingElement>('h2, h3') ?? []),
     ];
+    headings.forEach((heading, index) => {
+      if (!heading.id) heading.id = 'section-' + (index + 1);
+    });
     setToc(
       headings.map((heading) => ({
         id: heading.id,
@@ -172,7 +181,75 @@ export default function ArticleView({ article }: { article: ArticleRecord }) {
         level: heading.tagName === 'H3' ? 3 : 2,
       })),
     );
+    if (!headings.length) return;
+    // Find the last heading above the reading line, even on large scroll jumps.
+    let frame = 0;
+    let current = -1;
+    let readingLine = 130;
+    const update = () => {
+      frame = 0;
+      let lo = 0,
+        hi = headings.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (headings[mid].getBoundingClientRect().top <= readingLine) lo = mid + 1;
+        else hi = mid;
+      }
+      const next = Math.max(0, lo - 1);
+      if (next !== current) {
+        current = next;
+        setActiveHeading(headings[current].id);
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    // Match native anchor positioning, including the sticky toolbar and safe inset.
+    const measure = () => {
+      const margin = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0;
+      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      readingLine = margin + inset + 20;
+      schedule();
+    };
+    const observer = new ResizeObserver(measure);
+    if (contentRef.current) observer.observe(contentRef.current);
+    window.addEventListener('scroll', schedule, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      cancelAnimationFrame(frame);
+    };
   }, [article.content]);
+
+  useEffect(() => {
+    const list = tocRef.current;
+    const current = list?.querySelector('a[aria-current]');
+    if (!list || !current) return;
+    const item = current.getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    if (item.top < box.top || item.bottom > box.bottom) list.scrollTop += item.top - box.top - 48;
+  }, [activeHeading, tocOpen]);
+
+  useEffect(() => {
+    if (!tocOpen) return;
+    const dismiss = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setTocOpen(false);
+        tocButton.current?.focus({ preventScroll: true });
+      }
+    };
+    const outside = (e: PointerEvent) => {
+      if (e.target instanceof Element && !e.target.closest('.modern-toc,.article-toc-toggle'))
+        setTocOpen(false);
+    };
+    document.addEventListener('keydown', dismiss);
+    document.addEventListener('pointerdown', outside);
+    return () => {
+      document.removeEventListener('keydown', dismiss);
+      document.removeEventListener('pointerdown', outside);
+    };
+  }, [tocOpen]);
 
   useEffect(() => {
     const root = contentRef.current;
@@ -317,26 +394,69 @@ export default function ArticleView({ article }: { article: ArticleRecord }) {
 
   return (
     <main className="modern-article-page">
-      <m.div className="progress" style={{ scaleX: progress }} />
-      <PageBackdrop />
+      <div className="progress" aria-hidden="true" />
       <SiteHeader />
 
       <header className="modern-article-hero">
-        <m.div
-          className="shell"
-          initial={{ opacity: 0, y: 78, filter: 'blur(20px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 0.98, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="article-breadcrumb">{article.tags.map(getTagTitle).join(' / ')}</span>
+        <div className="shell">
+          {illustration && (
+            // eslint-disable-next-line @next/next/no-img-element -- Decorative SVG accompanying the title.
+            <img
+              className="article-illustration"
+              width="640"
+              height="360"
+              src={illustration}
+              alt=""
+            />
+          )}
+          <span className="article-breadcrumb">
+            <Link href="/articles/" prefetch={false}>
+              文章归档
+            </Link>
+            <span>/</span>
+            {article.tags.map(getTagTitle).join(' / ')}
+          </span>
           <h1>{article.title}</h1>
           <div className="article-meta">
             <span>发布于 {article.date}</span>
             <span>{characters.toLocaleString()} 字</span>
             <span>约 {minutes} 分钟</span>
           </div>
-        </m.div>
+        </div>
       </header>
+
+      <div className="modern-article-tools">
+        <Link href="/#top" prefetch={false} title="返回主页" aria-label="返回主页">
+          <Icon name="home" size={17} />
+        </Link>
+        {toc.length > 0 && (
+          <button
+            ref={tocButton}
+            aria-controls="article-toc"
+            className={tocOpen ? 'article-toc-toggle active' : 'article-toc-toggle'}
+            onClick={() => setTocOpen(!tocOpen)}
+            aria-expanded={tocOpen}
+            title="Contents"
+            aria-label="Contents"
+          >
+            <Icon name="list" size={17} />
+          </button>
+        )}
+        <button onClick={copyLink} title="复制链接" aria-label="复制链接">
+          <Icon name={copied ? 'check' : 'copy'} size={17} />
+        </button>
+        <button onClick={() => window.scrollTo({ top: 0 })} title="返回顶部" aria-label="返回顶部">
+          <Icon name="up" size={17} />
+        </button>
+        <a
+          href="#article-interactions"
+          title="直达评论"
+          aria-label="直达评论"
+          onClick={() => setTocOpen(false)}
+        >
+          <Icon name="chat" size={17} />
+        </a>
+      </div>
 
       <div className="modern-article-layout shell">
         <div className="modern-article-main">
@@ -368,68 +488,42 @@ export default function ArticleView({ article }: { article: ArticleRecord }) {
         <div className="article-sidebar">
           <div className="article-sidebar-inner">
             <ArticleAuthorCard />
-            <nav className={tocOpen ? 'modern-toc open' : 'modern-toc'} aria-label="文章目录">
-              <div>
-                <strong>Contents</strong>
-                <small>{toc.filter((item) => item.level === 2).length} Sections</small>
-              </div>
-              {toc.map((item) => (
-                <a
-                  className={item.level === 3 ? 'level-3' : ''}
-                  href={`#${item.id}`}
-                  key={item.id}
-                  onClick={() => setTocOpen(false)}
-                >
-                  {item.text}
-                </a>
-              ))}
-            </nav>
+            {toc.length > 0 && (
+              <nav
+                ref={tocRef}
+                id="article-toc"
+                className={tocOpen ? 'modern-toc open' : 'modern-toc'}
+                aria-label="文章目录"
+              >
+                <div>
+                  <strong>Contents</strong>
+                  <small>{toc.filter((item) => item.level === 2).length} Sections</small>
+                  <button
+                    type="button"
+                    aria-label="关闭目录"
+                    onClick={() => {
+                      setTocOpen(false);
+                      tocButton.current?.focus({ preventScroll: true });
+                    }}
+                  >
+                    <Icon name="close" size={18} />
+                  </button>
+                </div>
+                {toc.map((item) => (
+                  <a
+                    className={item.level === 3 ? 'level-3' : ''}
+                    href={`#${item.id}`}
+                    key={item.id}
+                    aria-current={item.id === activeHeading ? 'location' : undefined}
+                    onClick={() => setTocOpen(false)}
+                  >
+                    {item.text}
+                  </a>
+                ))}
+              </nav>
+            )}
           </div>
         </div>
-      </div>
-
-      <div className="modern-article-tools">
-        <Link href="/#top" title="返回主页" aria-label="返回主页">
-          ⌂
-        </Link>
-        <button
-          className={tocOpen ? 'article-toc-toggle active' : 'article-toc-toggle'}
-          onClick={() => setTocOpen(!tocOpen)}
-          title="Contents"
-          aria-label="Contents"
-        >
-          ☷
-        </button>
-        <button onClick={copyLink} title="复制链接" aria-label="复制链接">
-          {copied ? '✓' : '⧉'}
-        </button>
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          title="返回顶部"
-          aria-label="返回顶部"
-        >
-          ↑
-        </button>
-        <a
-          href="#article-interactions"
-          title="直达评论"
-          aria-label="直达评论"
-          onClick={() => setTocOpen(false)}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
-          </svg>
-        </a>
       </div>
 
       <SiteFooter

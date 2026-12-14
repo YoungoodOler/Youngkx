@@ -166,58 +166,6 @@ html[data-theme='light'] .page-backdrop {
   box-shadow: 0 0 22px 1px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-/* Card spotlight: rows glow where the pointer is, fill and border both. */
-:is(.directory-row, .category-posts a, .repo-file-row) {
-  position: relative;
-  isolation: isolate;
-}
-
-:is(.directory-row, .category-posts a, .repo-file-row)::before,
-:is(.directory-row, .category-posts a, .repo-file-row)::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-:is(.directory-row, .category-posts a, .repo-file-row)::before {
-  inset: 0;
-  background: radial-gradient(
-    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in srgb, var(--accent) 13%, transparent),
-    transparent 65%
-  );
-}
-
-:is(.directory-row, .category-posts a)::after {
-  inset: -1px;
-  padding: 1px;
-  background: radial-gradient(
-    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in srgb, var(--accent) 75%, transparent),
-    transparent 70%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-}
-
-:is(.directory-row, .category-posts a, .repo-file-row):hover {
-  background: transparent;
-}
-
-:is(.directory-row, .category-posts a, .repo-file-row):is(:hover, :focus-visible)::before,
-:is(.directory-row, .category-posts a):is(:hover, :focus-visible)::after {
-  opacity: 1;
-}
-
 @media (max-width: 560px) {
   .page-backdrop {
     --pb-cell: 48px;

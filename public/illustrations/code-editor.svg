@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#171832" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-6 320 180)">
+  <rect x="121" y="56" width="418" height="256" rx="19" fill="#15142c"/>
+  <rect x="110" y="43" width="418" height="256" rx="19" fill="#303453"/>
+  <path d="M110 98V64Q110 43 130 43h378q20 0 20 21V98Z" fill="#fff7db"/>
+  <g stroke-width="3"><circle cx="138" cy="70" r="9" fill="#ff694a"/><circle cx="166" cy="70" r="9" fill="#ffbe49"/><circle cx="194" cy="70" r="9" fill="#7edabe"/></g>
+  <text x="357" y="81" fill="#171832" font-size="34" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">Codex</text>
+  <path d="m151 135 30 26-30 26m47 0h39" stroke="#80e6ca" stroke-width="12"/>
+  <path d="M262 148h78m25 0h72M261 183h42m24 0h35" stroke="#b8e3ff" stroke-width="10"/>
+  <path d="M146 227h192m-192 32h118" stroke="#a4aecc" stroke-width="11"/>
+
+</g>
+<circle cx="477" cy="236" r="76" fill="#74e4bf"/><path d="m442 233 26 27 47-55" stroke-width="17"/>
+<path transform="translate(92 107) scale(1)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(564 117) scale(0.8)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#ffd67a" stroke="none"/>
+</svg>

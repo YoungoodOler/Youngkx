@@ -5,9 +5,9 @@ import './PageBackdrop.css';
 
 /*
  * Sub-page hero backdrop, after Linear's hairline grid and Aceternity UI's
- * Background Beams and Card Spotlight: one soft accent glow from the top, a
+ * Background Beams: one soft accent glow from the top, a
  * masked grid with light running along its lines, and a brighter grid that
- * follows the pointer. List rows below get a matching pointer-tracked glow.
+ * follows the pointer.
  * Everything is CSS; the script only feeds coordinates.
  */
 
@@ -19,19 +19,22 @@ const verticalBeams = [
 ];
 const horizontalBeams = [{ row: 4, duration: 16, delay: 2.4 }];
 
-const cardSelector = '.directory-row, .category-posts a, .repo-file-row';
-
 export default function PageBackdrop() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = ref.current;
-    if (!root || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (
+      !root ||
+      !window.matchMedia(
+        '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+      ).matches
+    )
+      return;
 
     let frame = 0;
     let pointerX = -1000;
     let pointerY = -1000;
-    let card: HTMLElement | null = null;
 
     const apply = () => {
       frame = 0;
@@ -40,11 +43,6 @@ export default function PageBackdrop() {
       root.style.setProperty('--pb-x', `${pointerX - box.left}px`);
       root.style.setProperty('--pb-y', `${y}px`);
       root.toggleAttribute('data-pointer', y >= 0 && y < box.height);
-      if (card) {
-        const cardBox = card.getBoundingClientRect();
-        card.style.setProperty('--spot-x', `${pointerX - cardBox.left}px`);
-        card.style.setProperty('--spot-y', `${pointerY - cardBox.top}px`);
-      }
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(apply);
@@ -52,19 +50,24 @@ export default function PageBackdrop() {
     const move = (event: PointerEvent) => {
       pointerX = event.clientX;
       pointerY = event.clientY;
-      card =
-        event.target instanceof Element ? event.target.closest<HTMLElement>(cardSelector) : null;
       schedule();
     };
-    const leave = () => root.removeAttribute('data-pointer');
+    const leave = () => {
+      pointerX = -1000;
+      pointerY = -1000;
+      root.removeAttribute('data-pointer');
+    };
+    const scroll = () => {
+      if (root.hasAttribute('data-pointer')) schedule();
+    };
 
     window.addEventListener('pointermove', move, { passive: true });
-    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('scroll', scroll, { passive: true });
     document.documentElement.addEventListener('pointerleave', leave);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', move);
-      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('scroll', scroll);
       document.documentElement.removeEventListener('pointerleave', leave);
     };
   }, []);

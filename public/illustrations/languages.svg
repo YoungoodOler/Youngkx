@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#171832" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(201 136) rotate(-11)">
+  <path d="M-132-94h267v176H-28l-53 48V82h-51Z" fill="#171832" transform="translate(7 11)"/>
+  <path d="M-104-94h210q29 0 29 29V53q0 29-29 29H-28l-53 48V82h-24q-28 0-28-28V-66q0-28 29-28Z" fill="#b1d5ff"/>
+  <text x="-5" y="-9" fill="#171832" font-size="72" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">C++</text>
+  <text x="-24" y="43" fill="#171832" font-size="33" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">int a = 1;</text>
+</g>
+<g transform="translate(433 215) rotate(8)">
+  <path d="M-138-94h276V85H84v39L34 85h-172Z" fill="#171832" transform="translate(6 9)"/>
+  <path d="M-107-94h215q30 0 30 30V55q0 30-30 30H84v39L34 85h-141q-31 0-31-30V-64q0-30 31-30Z" fill="#ffda63"/>
+  <text x="0" y="-4" fill="#171832" font-size="63" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">Python</text>
+  <text x="0" y="53" fill="#171832" font-size="41" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">a = 1</text>
+</g>
+<path transform="translate(452 52) scale(1)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(500 65) scale(0.46)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(203 307) scale(0.75)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/>
+</svg>

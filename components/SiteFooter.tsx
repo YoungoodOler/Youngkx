@@ -34,6 +34,7 @@ export default function SiteFooter({
 }) {
   const [runtime, setRuntime] = useState('计算中');
   const [error, setError] = useState('');
+  const status = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const { authorized, checking, signOut } = useAdminSession();
 
@@ -49,9 +50,29 @@ export default function SiteFooter({
 
   useEffect(() => {
     const update = () => setRuntime(getRuntime());
-    update();
-    const timer = window.setInterval(update, 1000);
-    return () => window.clearInterval(timer);
+    let timer: number | undefined;
+    let inView = false;
+    const sync = () => {
+      window.clearInterval(timer);
+      if (inView && !document.hidden) {
+        update();
+        timer = window.setInterval(update, 1000);
+      }
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      },
+      { rootMargin: '180px' },
+    );
+    if (status.current) observer.observe(status.current);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', sync);
+    };
   }, []);
 
   return (
@@ -71,7 +92,7 @@ export default function SiteFooter({
           {authorized ? '站长操作' : <span className="site-admin-lock" aria-hidden="true" />}
         </button>
       </div>
-      <div className="site-status">
+      <div className="site-status" ref={status}>
         <span>已运行：{runtime}</span>
         {siteUpdatedDate && (
           <span>
@@ -79,7 +100,9 @@ export default function SiteFooter({
           </span>
         )}
       </div>
-      <Link href={backHref}>{backLabel}</Link>
+      <Link prefetch={false} href={backHref}>
+        {backLabel}
+      </Link>
       <dialog ref={dialog} className="site-admin-dialog" aria-labelledby="site-admin-title">
         <header>
           <h2 id="site-admin-title">{authorized ? '站长操作' : '站长登录'}</h2>

@@ -181,48 +181,6 @@ export function FolderOptions({ folders }: { folders: RepositoryFolder[] }) {
   );
 }
 
-export function RepoArtwork() {
-  return (
-    <svg className="repo-artwork" viewBox="0 0 340 240" fill="none" aria-hidden="true">
-      <ellipse
-        cx="176"
-        cy="201"
-        rx="141"
-        ry="22"
-        stroke="currentColor"
-        strokeDasharray="3 8"
-        opacity=".25"
-      />
-      <path
-        d="m86 58 112-24 58 39-112 24zM86 58v109l58 40V97m0 110 112-24V73"
-        stroke="currentColor"
-        opacity=".3"
-      />
-      <path
-        d="m109 43 108-23 53 35-108 23zM109 43v108l53 36V78m0 109 108-23V55"
-        fill="var(--bg)"
-        stroke="currentColor"
-        opacity=".65"
-      />
-      <path
-        d="m132 29 76-16 51 34-76 16zM132 29v106l51 35V63m0 107 110-24V73l-34-26-76 16"
-        fill="var(--bg)"
-        stroke="currentColor"
-      />
-      <path
-        d="m259 47 1 32 33-6m-91 19 57-12m-57 29 65-14m-65 31 46-10"
-        stroke="currentColor"
-        opacity=".5"
-      />
-      <circle cx="70" cy="103" r="25" fill="var(--bg)" stroke="currentColor" />
-      <path d="M70 91v24m-8-8 8 8 8-8M36 53h10m-5-5v10m257 129h10m-5-5v10" stroke="currentColor" />
-      <text x="28" y="224" fill="currentColor" stroke="none" fontSize="8" letterSpacing="3">
-        KEEP / SHARE / RETURN
-      </text>
-    </svg>
-  );
-}
-
 export function RepositoryShell({
   children,
   manage = false,
@@ -232,9 +190,9 @@ export function RepositoryShell({
 }) {
   return (
     <main className="repo-page categories-page">
-      <PageBackdrop />
+      {manage && <PageBackdrop />}
       <SiteHeader />
-      <div className="repo-body shell">
+      <div className={manage ? 'repo-body shell' : 'repo-body'}>
         {manage && (
           <div className="repo-breadcrumb">
             <Link href="/repo/">Repo</Link>
@@ -246,8 +204,8 @@ export function RepositoryShell({
       </div>
       <SiteFooter
         hideSignOut={manage}
-        backHref={manage ? '/repo/' : '/#interactive-cards'}
-        backLabel={manage ? 'Back to Repo ↗' : 'Back to Cards ↗'}
+        backHref={manage ? '/repo/' : '/#top'}
+        backLabel={manage ? 'Back to Repo ↗' : '返回首页 ↗'}
       />
     </main>
   );

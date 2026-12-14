@@ -15,12 +15,13 @@ import {
   FolderBrowser,
   mergeRepositoryFiles,
   readRepositoryListing,
-  RepoArtwork,
   RepoIcon,
   RepositoryShell,
   repositoryRequest,
 } from './RepositoryShared';
 import RepositoryPreview from './RepositoryPreview';
+import DirectoryHeader from './DirectoryHeader';
+import { trackRowPointer } from './row-spotlight';
 
 export default function FileRepository() {
   const [listing, setListing] = useState<RepositoryListing>({
@@ -136,15 +137,7 @@ export default function FileRepository() {
 
   return (
     <RepositoryShell>
-      <section className="repo-hero" aria-labelledby="repo-title">
-        <div className="resource-hero-enter">
-          <h1 id="repo-title" className="resource-hero-title">
-            {listing.settings.title}
-          </h1>
-        </div>
-        <RepoArtwork />
-      </section>
-      <div className="repo-summary">
+      <DirectoryHeader page="repo" title={listing.settings.title}>
         <span className="repo-status">
           <i />
           {loading
@@ -155,7 +148,7 @@ export default function FileRepository() {
                 ? 'Public access'
                 : 'Downloads paused'}
         </span>
-        <dl>
+        <dl className="repo-summary">
           <div>
             <dt>Files</dt>
             <dd>
@@ -173,8 +166,12 @@ export default function FileRepository() {
             <dd>{latest ? fileDate(latest) : '—'}</dd>
           </div>
         </dl>
-      </div>
-      <section className="repo-library" aria-labelledby="repo-files-title" aria-busy={loading}>
+      </DirectoryHeader>
+      <section
+        className="repo-library shell"
+        aria-labelledby="repo-files-title"
+        aria-busy={loading}
+      >
         <div className="repo-library-heading">
           <div>
             <span className="repo-eyebrow">01 / THE COLLECTION</span>
@@ -268,7 +265,7 @@ export default function FileRepository() {
             </div>
             <ul className="repo-file-list">
               {files.map((file) => (
-                <li className="repo-file-row" key={file.id}>
+                <li className="repo-file-row" key={file.id} onPointerMove={trackRowPointer}>
                   <div className="repo-file-copy">
                     <span className="repo-file-icon">
                       <RepoIcon />

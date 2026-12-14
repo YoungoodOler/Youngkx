@@ -40,5 +40,13 @@ export default function SiteBrand({ href, theme }: { href: string; theme: 'dark'
     };
   }, []);
 
-  return <Link ref={brandRef} className="brand" href={href} aria-label="Youngkx Blog 首页" />;
+  return (
+    <Link
+      ref={brandRef}
+      className="brand"
+      prefetch={false}
+      href={href}
+      aria-label="Youngkx Blog 首页"
+    />
+  );
 }

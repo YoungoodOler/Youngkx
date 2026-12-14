@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#112439" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <pattern id="dot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" stroke="none" fill="#112439"/></pattern>
+</defs>
+<g transform="rotate(-6 320 180)">
+  <path d="M127 242 320 32 512 242Z" stroke="#daefff" stroke-width="2" stroke-dasharray="5 11"/>
+  <path d="M320 70V106H207V165M320 106H433V165M207 165V218H113V270M207 218H267V270M433 165V218H373V270M433 218H527V270" stroke="#122d50" stroke-width="15" transform="translate(0 5)"/>
+  <path d="M320 70V106H207V165M320 106H433V165M207 165V218H113V270M207 218H267V270M433 165V218H373V270M433 218H527V270" stroke="#c3e9ff" stroke-width="8"/>
+  <g transform="translate(320 59)">
+    <circle cx="5" cy="11" r="42" fill="#22578a"/>
+    <circle cx="5" cy="11" r="42" fill="url(#dot)"/>
+    <circle r="42" fill="#ffcd57"/>
+    <path d="M-33 0 A33 33 0 0 1 0 -33" stroke="white" stroke-width="3"/>
+    <text x="0" y="15.12" fill="#112439" font-size="44.52" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">8</text>
+  </g>
+  <g transform="translate(207 162)">
+    <circle cx="5" cy="11" r="38" fill="#22578a"/>
+    <circle cx="5" cy="11" r="38" fill="url(#dot)"/>
+    <circle r="38" fill="#8ed3ff"/>
+    <path d="M-29 0 A29 29 0 0 1 0 -29" stroke="white" stroke-width="3"/>
+    <text x="0" y="13.68" fill="#112439" font-size="40.28" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">4</text>
+  </g>
+  <g transform="translate(433 162)">
+    <circle cx="5" cy="11" r="38" fill="#22578a"/>
+    <circle cx="5" cy="11" r="38" fill="url(#dot)"/>
+    <circle r="38" fill="#8ed3ff"/>
+    <path d="M-29 0 A29 29 0 0 1 0 -29" stroke="white" stroke-width="3"/>
+    <text x="0" y="13.68" fill="#112439" font-size="40.28" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">12</text>
+  </g>
+  <g transform="translate(113 270)">
+    <circle cx="5" cy="11" r="34" fill="#22578a"/>
+    <circle cx="5" cy="11" r="34" fill="url(#dot)"/>
+    <circle r="34" fill="#fffaea"/>
+    <path d="M-25 0 A25 25 0 0 1 0 -25" stroke="white" stroke-width="3"/>
+    <text x="0" y="12.24" fill="#112439" font-size="36.04" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">2</text>
+  </g>
+  <g transform="translate(267 270)">
+    <circle cx="5" cy="11" r="34" fill="#22578a"/>
+    <circle cx="5" cy="11" r="34" fill="url(#dot)"/>
+    <circle r="34" fill="#fffaea"/>
+    <path d="M-25 0 A25 25 0 0 1 0 -25" stroke="white" stroke-width="3"/>
+    <text x="0" y="12.24" fill="#112439" font-size="36.04" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">6</text>
+  </g>
+  <g transform="translate(373 270)">
+    <circle cx="5" cy="11" r="34" fill="#22578a"/>
+    <circle cx="5" cy="11" r="34" fill="url(#dot)"/>
+    <circle r="34" fill="#fffaea"/>
+    <path d="M-25 0 A25 25 0 0 1 0 -25" stroke="white" stroke-width="3"/>
+    <text x="0" y="12.24" fill="#112439" font-size="36.04" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">10</text>
+  </g>
+  <g transform="translate(527 270)">
+    <circle cx="5" cy="11" r="34" fill="#22578a"/>
+    <circle cx="5" cy="11" r="34" fill="url(#dot)"/>
+    <circle r="34" fill="#fffaea"/>
+    <path d="M-25 0 A25 25 0 0 1 0 -25" stroke="white" stroke-width="3"/>
+    <text x="0" y="12.24" fill="#112439" font-size="36.04" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">14</text>
+  </g>
+</g>
+<path transform="translate(125 139) scale(0.9)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(506 76) scale(0.68)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#ffe779" stroke="none"/><path transform="translate(532 54) scale(0.3)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/>
+<path d="m228 83-21-11m35-5-12-23m200 262 14 18m2-30 24 4" stroke-width="5" stroke="#e0f3ff"/>
+</svg>

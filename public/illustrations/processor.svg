@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#171832" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<defs><g id="pins">
+  <rect x="-90" y="-135" width="12" height="36" rx="4" fill="#ffca55" stroke-width="4"/>
+  <rect x="-66" y="-135" width="12" height="36" rx="4" fill="#ffca55" stroke-width="4"/>
+  <rect x="-42" y="-135" width="12" height="36" rx="4" fill="#ffca55" stroke-width="4"/>
+  <rect x="-18" y="-135" width="12" height="36" rx="4" fill="#ffca55" stroke-width="4"/>
+  <rect x="6" y="-135" width="12" height="36" rx="4" fill="#ffca55" stroke-width="4"/>
+  <rect x="30" y="-135" width="12" height="36" rx="4" fill="#ffca55" stroke-width="4"/>
+  <rect x="54" y="-135" width="12" height="36" rx="4" fill="#ffca55" stroke-width="4"/>
+  <rect x="78" y="-135" width="12" height="36" rx="4" fill="#ffca55" stroke-width="4"/>
+</g></defs>
+<g transform="translate(320 180) rotate(-10)">
+  <g transform="scale(-1 -1)" stroke="#9ad6ff" stroke-width="5"><path d="M120-60h60l54-54h45M120-32h92l21-21h38M110 0h130M115 29h63l73 73M120 60h42l48 48"/>
+    <g fill="#ffdf8d" stroke="#233564"><circle cx="270" cy="-54" r="10"/><circle cx="240" r="10"/><circle cx="251" cy="102" r="10"/><circle cx="210" cy="108" r="10"/></g>
+  </g>
+<g transform="scale(1 1)" stroke="#9ad6ff" stroke-width="5"><path d="M120-60h60l54-54h45M120-32h92l21-21h38M110 0h130M115 29h63l73 73M120 60h42l48 48"/>
+    <g fill="#ffdf8d" stroke="#233564"><circle cx="270" cy="-54" r="10"/><circle cx="240" r="10"/><circle cx="251" cy="102" r="10"/><circle cx="210" cy="108" r="10"/></g>
+  </g>
+  <rect x="-111" y="-99" width="230" height="230" rx="25" fill="#171832"/>
+  <use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+  <rect x="-112" y="-112" width="224" height="224" rx="22" fill="#253762"/>
+  <rect x="-88" y="-88" width="176" height="176" rx="11" fill="#6ab3ff"/>
+  <path d="M-86 30 30-86H75L-86 75ZM86-52-51 86H2L86 2Z" stroke="none" fill="#acd5ff"/>
+  <circle cx="-68" cy="-68" r="7" fill="#171832" stroke="none"/>
+  <text x="0" y="16" fill="#171832" font-size="59" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">CPU</text>
+  <path d="M-52 52h29m16 0h16m18 0h24" stroke-width="7"/>
+</g>
+<path transform="translate(145 68) scale(0.83)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(493 278) scale(0.72)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#ffe283" stroke="none"/>
+</svg>

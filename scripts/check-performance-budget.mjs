@@ -50,7 +50,7 @@ function assetSize(filePath) {
 
 // Keep the existing page budgets and measure on-demand CJK assets separately.
 const chineseFace =
-  /@font-face\s*\{(?=[^}]*font-family:\s*["']?Noto (?:Sans|Serif) SC["']?\s*[;}])[^}]*\}/gi;
+  /@font-face\s*\{(?=[^}]*font-family:\s*["']?(?:Noto|Youngkx) (?:Sans|Serif) SC["']?\s*[;}])[^}]*\}/gi;
 const chineseFontFiles = new Set();
 const stylesheetSizes = new Map();
 function stylesheetSize(filePath) {
@@ -135,7 +135,6 @@ const chineseFonts = [...chineseFontFiles].reduce((total, file) => total + statS
 const routes = [
   ['首页', 'index.html'],
   ['文章列表', path.join('articles', 'index.html')],
-  ['分类列表', path.join('categories', 'index.html')],
   ['文章详情', path.join('2026', '07', '26', 'how-to-use-codex', 'index.html')],
   ['文件仓库', path.join('repo', 'index.html')],
   ['仓库管理', path.join('repo', 'manage', 'index.html')],

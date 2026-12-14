@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { getArticleArtwork } from '@/lib/article-artwork';
 import ArticleView from '@/components/ArticleView';
 import { articles, getArticleByPath } from '@/lib/articles';
 import './article-shell.css';
@@ -50,5 +51,6 @@ export default async function Page({ params }: RouteProps) {
   const { year, slug } = await params;
   const article = getArticleByPath(decodePath(year, slug));
   if (!article) notFound();
-  return <ArticleView article={article} />;
+  const art = getArticleArtwork('/' + article.path.join('/') + '/');
+  return <ArticleView article={article} illustration={art?.src} />;
 }

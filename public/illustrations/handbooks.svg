@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#171832" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-7 320 180)">
+  <g transform="translate(317 271)">
+    <path d="M-163-38h310l53-30h-319Z" fill="#a7f1da"/>
+    <path d="M145-38h18l37-30V5l-41 33H140Z" fill="#fff5df"/>
+    <path d="M160-15l33-26m-35 51 30-23" stroke-width="3"/>
+    <path d="M158 38h-302a38 38 0 0 1 0-76h302Q138 1 158 38Z" fill="#a7f1da"/>
+    <path d="M-124-35v70m12-70v70M106-35v70" stroke-width="4"/>
+    <text x="-8" y="12" fill="#171832" font-size="34" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">&lt;map&gt;</text>
+  </g>
+  <g transform="translate(353 189)">
+    <path d="M-163-38h310l53-30h-319Z" fill="#ffbd60"/>
+    <path d="M145-38h18l37-30V5l-41 33H140Z" fill="#fff5df"/>
+    <path d="M160-15l33-26m-35 51 30-23" stroke-width="3"/>
+    <path d="M158 38h-302a38 38 0 0 1 0-76h302Q138 1 158 38Z" fill="#ffbd60"/>
+    <path d="M-124-35v70m12-70v70M106-35v70" stroke-width="4"/>
+    <text x="-5" y="12" fill="#171832" font-size="34" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">&lt;queue&gt;</text>
+  </g>
+  <g transform="translate(298 107)">
+    <path d="M-163-38h310l53-30h-319Z" fill="#bde9ff"/>
+    <path d="M145-38h18l37-30V5l-41 33H140Z" fill="#fff5df"/>
+    <path d="M160-15l33-26m-35 51 30-23" stroke-width="3"/>
+    <path d="M158 38h-302a38 38 0 0 1 0-76h302Q138 1 158 38Z" fill="#bde9ff"/>
+    <path d="M-124-35v70m12-70v70M106-35v70" stroke-width="4"/>
+    <text x="-5" y="12" fill="#171832" font-size="34" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" stroke="none">&lt;vector&gt;</text>
+  </g>
+<path d="M411 41h31l-48 31v38l-14-9-17 10V72Z" fill="#ff6b55" stroke-width="4"/>
+</g><path transform="translate(95 97) scale(1)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#fff5cf" stroke="none"/><path transform="translate(581 231) scale(0.68)" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" fill="#ffd060" stroke="none"/>
+</svg>

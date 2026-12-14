@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none" stroke="#112438" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(144 97) rotate(-32)">
+    <path fill="#3584cc" fill-rule="evenodd" d="M-65-37H-9a45 45 0 0 1 0 90h-56a45 45 0 1 1 0-90Zm0 26a19 19 0 0 0 0 38H-9a19 19 0 0 0 0-38Z"/>
+    <path fill="#84c9ff" fill-rule="evenodd" d="M-65-45H-9a45 45 0 0 1 0 90h-56a45 45 0 1 1 0-90Zm0 26a19 19 0 0 0 0 38H-9a19 19 0 0 0 0-38Z"/>
+    <path fill="#ee9142" fill-rule="evenodd" d="M9-37h56a45 45 0 1 1 0 90H9a45 45 0 0 1 0-90Zm0 26a19 19 0 1 0 0 38h56a19 19 0 0 0 0-38Z"/>
+    <path fill="#ffcb54" fill-rule="evenodd" d="M9-45h56a45 45 0 1 1 0 90H9a45 45 0 0 1 0-90Zm0 26a19 19 0 1 0 0 38h56a19 19 0 0 0 0-38Z"/>
+    <path d="M-48-19H-9A19 19 0 0 1 10 0h26A45 45 0 0 0-9-45h-39" stroke="none" fill="#84c9ff"/>
+    <path d="M-48-19H-9A19 19 0 0 1 10 0M-48-45H-9A45 45 0 0 1 36 0"/>
+    <path d="M-97-19q10-17 32-17h17m89 0h22q17 0 26 9" stroke="#fff4d5" stroke-width="5"/>
+  </g>
+  <g transform="translate(196 100) rotate(-12)">
+    <path d="M0 0v73l18-15 12 27 18-8-13-27h25Z" fill="#55a8ed" transform="translate(1 6)"/>
+    <path d="M0 0v73l18-15 12 27 18-8-13-27h25Z" fill="#fff5db"/>
+  </g>
+  <path d="M50 71 29 65m35-10L50 36m40 4-4-17m166 34 18-6m-17 28 21 5" stroke="#6dbfff" stroke-width="5"/>
+</svg>

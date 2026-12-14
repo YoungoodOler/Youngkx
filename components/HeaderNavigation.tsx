@@ -1,9 +1,9 @@
 'use client';
 
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import ResourceNav from './ResourceNav';
 
-export default function HeaderNavigation({ children }: { children?: ReactNode }) {
+export default function HeaderNavigation() {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -12,7 +12,7 @@ export default function HeaderNavigation({ children }: { children?: ReactNode })
   useEffect(() => {
     if (!open) return;
 
-    const closeFromOutside = (event: PointerEvent) => {
+    const closeFromOutside = (event: PointerEvent | FocusEvent) => {
       const target = event.target;
       if (!(target instanceof Node)) return;
       if (panelRef.current?.contains(target) || buttonRef.current?.contains(target)) return;
@@ -25,9 +25,11 @@ export default function HeaderNavigation({ children }: { children?: ReactNode })
     };
 
     document.addEventListener('pointerdown', closeFromOutside, { passive: true });
+    document.addEventListener('focusin', closeFromOutside);
     document.addEventListener('keydown', closeFromKeyboard);
     return () => {
       document.removeEventListener('pointerdown', closeFromOutside);
+      document.removeEventListener('focusin', closeFromOutside);
       document.removeEventListener('keydown', closeFromKeyboard);
     };
   }, [open]);
@@ -59,7 +61,6 @@ export default function HeaderNavigation({ children }: { children?: ReactNode })
           setOpen(false);
         }}
       >
-        {children}
         <ResourceNav />
       </div>
     </>

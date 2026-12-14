@@ -13,16 +13,13 @@
 .article-interactions {
   margin-top: 56px;
   padding: clamp(24px, 4vw, 52px);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--bg) 94%, var(--ink));
   color: var(--ink);
 }
 
-html[data-theme='light'] .article-interactions {
-  background: #fffefa;
-  border-color: #e0e3e9;
-  box-shadow: 0 8px 28px #26375405;
+.modern-article-main > .article-interactions {
+  --display: var(--sans);
+  --mono: var(--sans);
+  font-family: var(--sans);
 }
 
 html[data-theme='light'] .article-comment-form > input,
@@ -421,8 +418,10 @@ html[data-theme='light'] .article-comment-actions .comment-delete-button {
 }
 
 @media (max-width: 900px) {
-  #article-interactions {
-    scroll-margin-top: 80px;
+  #article-interactions,
+  #article-comments-title,
+  .article-comment-list [id^='comment-'][data-comment-id] {
+    scroll-margin-top: var(--reading-anchor, 80px);
   }
 }
 

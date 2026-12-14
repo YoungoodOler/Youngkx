@@ -70,6 +70,8 @@ test('公开仓库按说明搜索、筛选、排序并下载，深浅主题均�
   );
   await page.goto('/repo/');
   await expect(page.getByRole('heading', { name: settings.title, exact: true })).toBeVisible();
+  await expect(page.locator('.page-backdrop')).toHaveCount(0);
+  await expect(page.locator('.directory-header .repo-summary dd').first()).toHaveText('04');
   await expect(page.getByText('YOUNGKX / FILE REPOSITORY', { exact: true })).toHaveCount(0);
   await expect(page.locator('.repo-breadcrumb')).toHaveCount(0);
   await expect(page.locator('.repo-file-row')).toHaveCount(2);
@@ -528,29 +530,30 @@ test('本地 R2 完整操作：自建文件夹、上传、改名说明、下载�
   }
 });
 
-test('首页右侧友链和 Repo 入口可直接跳转', async ({ page }) => {
+test('首页导航友链和 Repo 入口可直接跳转', async ({ page }) => {
   await page.goto('/');
-  const resources = page.getByRole('navigation', { name: '资源导航' });
+  const resources = page.getByRole('navigation', { name: '主导航' });
   const menu = page.getByRole('button', { name: '切换菜单', exact: true });
   if (await menu.isVisible()) await menu.click();
   await expect(resources.getByRole('link')).toHaveText([
-    'Article Archive',
-    'Topic Archive',
+    'Home',
+    'Articles',
     'Links',
     'Repo',
+    'About',
   ]);
   await expect(resources).toBeVisible();
   if (!(await menu.isVisible())) {
-    const first = await page.locator('.nav-links').boundingBox();
-    const second = await resources.boundingBox();
-    expect(second!.x - (first!.x + first!.width)).toBeGreaterThan(20);
+    const brand = await page.locator('.wordmark').boundingBox();
+    const nav = await resources.boundingBox();
+    expect(nav!.x - (brand!.x + brand!.width)).toBeGreaterThan(20);
   }
   await resources.getByRole('link', { name: 'Links', exact: true }).click();
   await expect(page).toHaveURL(/\/links\/$/);
   await page.goto('/');
   if (await menu.isVisible()) await menu.click();
   await page
-    .getByRole('navigation', { name: '资源导航' })
+    .getByRole('navigation', { name: '主导航' })
     .getByRole('link', { name: 'Repo', exact: true })
     .click();
   await expect(page).toHaveURL(/\/repo\/$/);
@@ -559,7 +562,7 @@ test('首页右侧友链和 Repo 入口可直接跳转', async ({ page }) => {
 test('友链、Repo 及管理页顶栏都有相互跳转入口', async ({ page }) => {
   for (const pathname of ['/links/', '/repo/', '/links/manage/', '/repo/manage/']) {
     await page.goto(pathname);
-    const nav = page.getByRole('navigation', { name: '资源导航' });
+    const nav = page.getByRole('navigation', { name: '主导航' });
     const menu = page.getByRole('button', { name: '切换菜单', exact: true });
     const mobile = await menu.isVisible();
     const home = page.getByRole('navigation', { name: '主导航' }).getByRole('link', {
@@ -574,12 +577,7 @@ test('友链、Repo 及管理页顶栏都有相互跳转入口', async ({ page }
       await expect(home).toBeHidden();
       await menu.click();
     }
-    await expect(nav.getByRole('link')).toHaveText([
-      'Article Archive',
-      'Topic Archive',
-      'Links',
-      'Repo',
-    ]);
+    await expect(nav.getByRole('link')).toHaveText(['Home', 'Articles', 'Links', 'Repo', 'About']);
     await expect(nav).toBeVisible();
     await expect(
       nav.getByRole('link', {
@@ -748,10 +746,10 @@ test('浏览器分片上传超过95MiB、重试失败分片并下载校验SHA256
   }
 });
 
-test('首页 Cards 的 Repo 入口抵达仓库', async ({ page }) => {
+test('首页底部的 Repo 入口抵达仓库', async ({ page }) => {
   await page.route('**/api/files', (route) => route.fulfill({ json: fixture }));
   await page.goto('/#interactive-cards');
-  await page.getByRole('region', { name: '站点入口' }).press('End');
+  await expect(page.getByRole('region', { name: '站点入口' })).toBeInViewport();
   const card = page.getByRole('link', { name: '打开文件仓库 Repo' });
   await expect(card).toBeInViewport({ ratio: 0.9 });
   await card.click();

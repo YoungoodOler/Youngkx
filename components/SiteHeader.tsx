@@ -1,29 +1,35 @@
 'use client';
 
-import Link from 'next/link';
 import HeaderNavigation from './HeaderNavigation';
 import { useSiteExperience } from './SiteExperience';
 import SiteBrand from './SiteBrand';
+import SiteSearch from './SiteSearch';
+import Icon from './Icon';
 
 export default function SiteHeader() {
   const { theme, toggleTheme } = useSiteExperience();
-
   return (
-    <header className="nav shell inner-header">
-      <SiteBrand href="/#top" theme={theme} />
-      <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label="切换主题">
-        <span className="theme-icon" aria-hidden="true">
-          {theme === 'dark' ? '☼' : '◐'}
-        </span>
-        <span className="theme-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
-      </button>
-      <HeaderNavigation>
-        <nav className="nav-links" aria-label="主导航">
-          <Link href="/#top">
-            <span className="nav-link-label">Home</span>
-          </Link>
-        </nav>
-      </HeaderNavigation>
+    <header className="nav inner-header">
+      <div className="nav-inner shell">
+        <div className="wordmark">
+          <SiteBrand href="/#top" theme={theme} />
+          <span aria-hidden="true">Youngkx</span>
+        </div>
+        <HeaderNavigation />
+        <div className="nav-actions">
+          <SiteSearch />
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="切换主题"
+          >
+            <Icon name="moon" />
+            <Icon name="sun" />
+            <span className="theme-label sr-only">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
+        </div>
+      </div>
     </header>
   );
 }

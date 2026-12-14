@@ -1,7 +1,7 @@
 import rawArticles from '@/content/articles.json';
 import { cardTone, inferCardPreset, isCardPreset, type CardPreset } from './card-presets';
 import { loadMarkdownArticles, type MarkdownArticleRecord } from './markdown-articles';
-import { getTagTitle, normalizeTag } from './tag-titles';
+import { categoryId, getTagTitle, normalizeTag } from './tag-titles';
 
 export type ArticleRecord = MarkdownArticleRecord;
 
@@ -41,20 +41,10 @@ const categoryDetails: Record<string, { title: string; description: string; orde
   WEB: { title: 'Web', description: '网络协议与 Web 基础知识', order: 2 },
   AI: { title: 'AI', description: '人工智能、模型应用与实践记录', order: 3 },
   VLOG: { title: 'Vlog', description: '生活影像、旅行与日常记录', order: 4 },
+  cs: { title: 'CS', description: '计算机原理、编程语言与实践', order: 6 },
+  talk: { title: '随笔', description: '学习感想与校园生活', order: 7 },
   闲谈: { title: '闲谈', description: '想法、随笔与生活片段', order: 5 },
 };
-
-function categoryId(tag: string) {
-  const known = tag.toUpperCase();
-  if (known === 'OI') return 'oi';
-  if (known === 'C') return 'c';
-  if (known === 'WEB') return 'web';
-  if (known === 'AI') return 'ai';
-  if (known === 'VLOG') return 'vlog';
-  return `tag-${Array.from(tag.normalize('NFC'))
-    .map((character) => character.codePointAt(0)?.toString(16))
-    .join('-')}`;
-}
 
 function indexArticles(records: ArticleRecord[]) {
   const byPath = new Map<string, ArticleRecord>();

@@ -1,10 +1,21 @@
-.links-page .categories-hero {
-  padding-top: clamp(140px, 17vw, 190px);
-  padding-bottom: clamp(32px, 6vw, 80px);
+.links-page .directory-header,
+.friend-links-sheet {
+  max-width: 1120px;
 }
 
-.links-page .resource-hero-title {
-  font-size: clamp(44px, 8.5vw, 126px);
+.links-page .directory-header h1 {
+  translate: 0 clamp(10px, 1.15vw, 18px);
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+.links-page .friend-links-sheet {
+  --display: var(--sans);
+  --mono: var(--sans);
+}
+
+#friend-links-contact-title {
+  scroll-margin-top: calc(var(--site-nav-height) + 20px);
 }
 
 .friend-links-sheet {
@@ -16,8 +27,7 @@
   align-items: start;
   column-gap: clamp(28px, 4vw, 60px);
   row-gap: clamp(36px, 5vw, 60px);
-  max-width: 1120px;
-  padding-block: clamp(34px, 5vw, 65px) clamp(70px, 10vw, 135px);
+  padding-block: clamp(30px, 3.4vw, 52px) clamp(70px, 10vw, 135px);
   --links-paper: color-mix(in srgb, var(--bg) 96%, var(--ink));
 }
 

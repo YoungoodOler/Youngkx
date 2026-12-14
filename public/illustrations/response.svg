@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" stroke="#171832" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-5 320 180)">
+  <rect x="65" y="76" width="205" height="205" rx="19" fill="#171832"/>
+  <rect x="57" y="65" width="205" height="205" rx="19" fill="#edf5ea"/>
+  <path d="M57 114V85q0-20 19-20h167q19 0 19 20v29Z" fill="#82b5ff"/>
+  <circle cx="84" cy="90" r="6" fill="#171832"/><circle cx="109" cy="90" r="6" fill="#171832"/>
+  <g stroke="#1b335e" stroke-width="5"><circle cx="159" cy="192" r="55" fill="#a2deff"/><ellipse cx="159" cy="192" rx="23" ry="55"/><path d="M104 192h110m-100-30q46 14 90 0m-90 60q46-14 90 0"/></g>
+  <path d="M289 143h107m-24-24 25 24-25 24M396 213H289m24-24-25 24 25 24" stroke-width="22"/>
+  <path d="M289 143h107m-24-24 25 24-25 24M396 213H289m24-24-25 24 25 24" stroke="#fff6d0" stroke-width="12"/>
+  <text x="340" y="108" fill="#fff6d0" font-size="36" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" paint-order="stroke" stroke-width="9">GET</text><text x="345" y="275" fill="#aaf5da" font-size="39" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" paint-order="stroke" stroke-width="9">200</text>
+  <g transform="translate(424 79)"><rect x="5" y="8" width="151" height="64" rx="14" fill="#171832"/><rect width="151" height="64" rx="14" fill="#99e9d5"/><path d="M22 24h45m-45 16h45" stroke-width="7"/><circle cx="119" cy="32" r="11" fill="#ffcf50" stroke-width="4"/></g>
+<g transform="translate(424 151)"><rect x="5" y="8" width="151" height="64" rx="14" fill="#171832"/><rect width="151" height="64" rx="14" fill="#99e9d5"/><path d="M22 24h45m-45 16h45" stroke-width="7"/><circle cx="119" cy="32" r="11" fill="#ffcf50" stroke-width="4"/></g>
+<g transform="translate(424 223)"><rect x="5" y="8" width="151" height="64" rx="14" fill="#171832"/><rect width="151" height="64" rx="14" fill="#99e9d5"/><path d="M22 24h45m-45 16h45" stroke-width="7"/><circle cx="119" cy="32" r="11" fill="#ffcf50" stroke-width="4"/></g>
+</g>
+</svg>
