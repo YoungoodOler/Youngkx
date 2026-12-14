@@ -1,30 +1,30 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import AtDesk, { Desk, takeoffNeck } from './mini-kian/AtDesk';
 import { Paper, ease, progress } from './mini-kian/Drawing';
 import { Grips, Jump, Ledge, reach, sink } from './mini-kian/InMotion';
 import Walk from './mini-kian/Walk';
 
 // Cache layout measurements. Recalculate the distances only when fonts,
-// article covers or a change in viewport size affect the layout.
+// content or a change in viewport size affect the layout.
 function useScene(topic: boolean) {
   const ref = useRef<HTMLDivElement>(null);
   const [scene, setScene] = useState({
     frame: 0,
-    height: 680,
-    scale: 0.7,
+    height: 0,
+    offset: 0,
   });
-  useEffect(() => {
+  useLayoutEffect(() => {
     const stage = ref.current!;
     const section = stage.closest('section')!;
     const sequence = stage.closest<HTMLElement>(topic ? '.topic-sequence' : '.intro-sequence')!;
-    const card = document.querySelector<HTMLElement>('#posts .recent')!;
+    const cel = stage.querySelector('svg')!;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let start = 0,
       range = 1,
       height = 1,
-      scale = 1,
+      offset = 0,
       previous = -1;
 
     let stageHeight = 1,
@@ -56,18 +56,14 @@ function useScene(topic: boolean) {
           const rise = Math.min(120, stageHeight * 0.18) * ease(frame, 27, 47);
           section.style.setProperty('--intro-rise', `${rise}px`);
         }
-        setScene({ frame, height, scale });
+        setScene((last) =>
+          last.frame === frame && last.height === height && last.offset === offset
+            ? last
+            : { frame, height, offset },
+        );
       }
     }
     function measure() {
-      const unit = 640 / Math.max(1, stage.clientWidth);
-      stageHeight = stage.clientHeight;
-      height = stageHeight * unit;
-      // The seated pose is 478 units tall. Leave space for the raised hand
-      // and for the larger silhouette during takeoff.
-      // On wide screens the fixed navigation occupies part of the jump arc.
-      const headroom = stageHeight === section.clientHeight ? 0.43 : 0.49;
-      scale = Math.min(0.97, (height * headroom) / 478, (card.clientHeight * 0.8 * unit) / 478);
       if (topic) {
         // Use the unpinned wrapper as the reference, even after a resize
         // or a deep link into the sticky part of the walk.
@@ -80,6 +76,11 @@ function useScene(topic: boolean) {
         const bottom = document.documentElement.scrollHeight - window.innerHeight;
         range = Math.max(1, Math.min(end, bottom) - start);
       } else {
+        // Use the same CSS-sized drawing for the jump and the seated pose.
+        const unit = 640 / Math.max(1, cel.getBoundingClientRect().width);
+        stageHeight = stage.getBoundingClientRect().height;
+        height = stageHeight * unit;
+        offset = stage.clientWidth * unit * (100 / 640);
         extra = sequence.clientHeight - section.offsetHeight;
         range = sequence.clientHeight;
       }
@@ -89,7 +90,8 @@ function useScene(topic: boolean) {
       draw();
     }
     const observer = new ResizeObserver(measure);
-    [stage, section, sequence, card, document.body].forEach((el) => observer.observe(el));
+    [stage, section, sequence, document.body].forEach((el) => observer.observe(el));
+    if (!topic) observer.observe(cel);
     window.addEventListener('resize', measure);
     reduced.addEventListener('change', measure);
     measure();
@@ -105,24 +107,25 @@ function useScene(topic: boolean) {
 }
 
 export default function DeskIllustration() {
-  const { ref, frame, height, scale } = useScene(false);
+  const { ref, frame, height, offset } = useScene(false);
   const jump = progress(frame, 36, 50);
   // The desk and the wordmark share the page coordinate system. Only
   // the character leaves the desk, starting at this same baseline.
-  const floor = 560 - height * 0.23;
+  const seated = frame <= 31;
+  const floor = seated ? 560 : 560 - height * 0.23;
   const [neckX, neckY] = takeoffNeck;
-  const startX = 320 + (neckX - 310) * scale;
-  const endX = 420;
+  const startX = 320 + (neckX - 310);
+  const endX = 320 + offset;
   const neckXInScene = startX + (endX - startX) * ease(jump, 0, 1);
   // Straighten the knees with the soles planted, then let gravity take over.
   const push = ease(frame, 31, 36);
 
-  const startY = floor + (neckY - 354 - 86 * push) * scale;
-  const contact = 560 - reach * scale;
+  const startY = floor + (neckY - 354 - 86 * push);
+  const contact = 560 - reach;
   const jumpY =
     frame < 50
-      ? startY + (contact - startY) * jump * jump - 166 * scale * jump * (1 - jump)
-      : 560 + sink(frame) * scale;
+      ? startY + (contact - startY) * jump * jump - 166 * jump * (1 - jump)
+      : 560 + sink(frame);
   const scene =
     frame < 5
       ? 'typing'
@@ -142,31 +145,31 @@ export default function DeskIllustration() {
   return (
     <div
       ref={ref}
-      className="intro-art"
+      className={seated ? 'intro-art seated' : 'intro-art'}
       aria-hidden="true"
       data-frame={Math.round(frame)}
       data-scene={scene}
     >
       <svg viewBox="0 0 640 560" className="kian-cel">
         <Paper />
-        <g clipPath="url(#kian-edge)">
+        <g clipPath={seated ? undefined : 'url(#kian-edge)'}>
           {frame < 35 && (
             <g
-              transform={`translate(320 ${floor}) scale(${scale}) translate(-310 -354)`}
+              transform={`translate(320 ${floor}) translate(-310 -354)`}
               opacity={1 - ease(frame, 31, 35)}
             >
               {frame <= 31 ? <AtDesk frame={frame} /> : <Desk />}
             </g>
           )}
           {frame > 31 && frame < 90 && (
-            <g transform={`translate(${neckXInScene} ${jumpY}) scale(${scale})`}>
+            <g transform={`translate(${neckXInScene} ${jumpY})`}>
               {frame < 54 ? <Jump frame={frame} /> : <Ledge frame={frame} />}
             </g>
           )}
         </g>
         {frame >= 46 && frame < 85 && (
-          <g transform={`translate(${neckXInScene} 560) scale(${scale})`}>
-            <Grips frame={frame} drop={(jumpY - 560) / scale} />
+          <g transform={`translate(${neckXInScene} 560)`}>
+            <Grips frame={frame} drop={jumpY - 560} />
           </g>
         )}
       </svg>

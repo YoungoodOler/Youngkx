@@ -25,6 +25,7 @@ test('首页展示人物插画、阅读入口和三篇最新文章，不请求�
   await expect(page.locator('.intro-art svg')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.intro-art [data-view="profile"]')).toBeVisible();
   expect(requests).toContain('/illustrations/paper-grain.webp');
+  expect(requests.filter((url) => url.startsWith('/fonts/youngkx-sans-'))).toEqual([]);
   await expect(page.locator('.intro')).toHaveCSS('background-image', 'none');
   await expect(page.locator('.brand')).toHaveAttribute('data-sticker-peel', '');
   expect(requests.filter((p) => /\/signal\/|archive-pass|article-titles\.json/.test(p))).toEqual(
@@ -910,4 +911,35 @@ test('长文目录追踪当前标题，移动端浮层可关闭', async ({ page 
         .toBeGreaterThan(0);
     }
   }
+});
+
+test('首页脚本接管前后和站内返回时人物尺寸稳定', async ({ page }) => {
+  let release!: () => void;
+  const ready = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/*.js', async (route) => {
+    await ready;
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'commit' });
+  const pose = () =>
+    page.locator('.intro-art [data-view], .intro-art [data-seat]').evaluateAll((nodes) =>
+      nodes.flatMap((node) => {
+        const { x, y, width, height } = node.getBoundingClientRect();
+        return [x, y, width, height];
+      }),
+    );
+  await expect(page.locator('.intro-art [data-seat]')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const initial = await pose();
+  release();
+  await page.waitForLoadState('load');
+  await expect(page.locator('.brand')).toHaveAttribute('data-sticker-peel', '');
+  expect(await pose()).toEqual(initial);
+  await page.locator('.section-top a[href="/articles/"]').click();
+  await expect(page).toHaveURL(/articles\/$/);
+  await page.locator('.brand').click();
+  await expect(page.locator('.intro-art')).toHaveAttribute('data-frame', '0');
+  await expect.poll(pose).toEqual(initial);
 });

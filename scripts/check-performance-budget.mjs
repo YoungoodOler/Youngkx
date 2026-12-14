@@ -50,7 +50,7 @@ function assetSize(filePath) {
 
 // Keep the existing page budgets and measure on-demand CJK assets separately.
 const chineseFace =
-  /@font-face\s*\{(?=[^}]*font-family:\s*["']?(?:Noto|Youngkx) (?:Sans|Serif) SC["']?\s*[;}])[^}]*\}/gi;
+  /@font-face\s*\{(?=[^}]*font-family:\s*["']?(?:Noto|Youngkx) (?:Sans|Serif|Home) SC["']?\s*[;}])[^}]*\}/gi;
 const chineseFontFiles = new Set();
 const stylesheetSizes = new Map();
 function stylesheetSize(filePath) {

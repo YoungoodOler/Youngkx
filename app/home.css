@@ -1,4 +1,25 @@
+@font-face {
+  font-family: 'Youngkx Home SC';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/youngkx-home-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Youngkx Home SC';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/youngkx-home-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Youngkx Home SC';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/youngkx-home-700.woff2') format('woff2');
+}
 .home-page {
+  --sans: 'Youngkx Home SC', var(--font-noto-sans-sc), sans-serif;
+  --mono: var(--font-dm-mono), var(--sans), monospace;
+  font-family: var(--sans);
   isolation: isolate;
   background: var(--bg);
   padding-top: var(--site-nav-height);
@@ -13,6 +34,7 @@
   min-width: 0;
 }
 .intro-art {
+  container-type: size;
   position: relative;
   align-self: stretch;
   justify-self: center;
@@ -32,6 +54,16 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 6px;
+}
+/* The seated pose occupies 478 drawing units. Leave room for takeoff
+   and cap the size on tall screens independently of card font loading. */
+.intro-art .kian-cel {
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(97cqw, calc(43cqh * 640 / 478), calc(37cqw + 170px));
+}
+.intro-art.seated .kian-cel {
+  bottom: 23%;
 }
 html[data-theme='dark'] .kian-cel {
   filter: drop-shadow(1px 1px 0 #ffeac3a6) drop-shadow(-1px -1px 0 #ffeac3a6);
@@ -351,6 +383,9 @@ html[data-theme='dark'] .kian-cel {
   .intro-art {
     width: min(100%, 440px);
     height: clamp(306px, 84vw, 400px);
+  }
+  .intro-art .kian-cel {
+    width: min(97cqw, calc(49cqh * 640 / 478));
   }
   .intro-copy {
     text-align: center;
