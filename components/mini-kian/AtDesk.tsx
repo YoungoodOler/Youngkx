@@ -184,6 +184,7 @@ export default function AtDesk({ frame }: { frame: number }) {
       }
       side={frame < 6.5 ? 1 : -1}
       tap={typing * (-0.5 - tap)}
+      idleTap={frame === 0 ? 'near' : undefined}
     />
   );
   return (
@@ -198,6 +199,7 @@ export default function AtDesk({ frame }: { frame: number }) {
         hand={frame < 8 ? 'keyboard' : frame < 10 ? 'relaxed' : frame < 25 ? 'wave' : 'relaxed'}
         rotation={frame < 8 ? -8 * ease(frame, 5, 8) : rot}
         tap={typing * (-0.5 + tap)}
+        idleTap={frame === 0 ? 'far' : undefined}
         marks={hold}
       />
       {front ? (

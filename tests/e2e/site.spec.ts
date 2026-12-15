@@ -94,9 +94,14 @@ test('首页插画从侧脸打字转到正面落下，抓住文章上沿，再�
     expect(frames).toEqual(Array(6).fill(expected));
   };
   await expect(art).toHaveAttribute('data-frame', '0');
-  expect(await art.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  const typing = () =>
+    art.evaluate((el) =>
+      el.getAnimations({ subtree: true }).map((a) => a.effect?.getTiming().direction),
+    );
+  expect(await typing()).toEqual(['alternate-reverse', 'alternate']);
   await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), Math.round(takeoff));
   await heldPose(art, 31);
+  expect(await typing()).toEqual([]);
   let wavePosition: number[] | undefined;
   for (const [frame, view] of [
     [0, 'profile'],
@@ -144,6 +149,7 @@ test('首页插画从侧脸打字转到正面落下，抓住文章上沿，再�
       else wavePosition = position;
     }
     if (frame === 0) {
+      expect(await typing()).toEqual(['alternate-reverse', 'alternate']);
       expect(headX).toBeGreaterThan(chestX);
       const keyboard = (await art.locator('[data-keyboard]').boundingBox())!;
       const fingers = art.locator('[data-fingers]');
@@ -281,6 +287,9 @@ test('减少动效时保留静态插画、主题切换和旧锚点', async ({ pa
   await openPage(page, '/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('.intro-art svg')).toBeVisible();
+  expect(
+    await page.locator('.intro-art').evaluate((el) => el.getAnimations({ subtree: true }).length),
+  ).toBe(0);
   await page.evaluate(() => window.scrollTo(0, 100));
   await expect(page.locator('.intro-art')).toHaveAttribute('data-frame', '0');
   await expect(page.locator('.topic-actor')).toHaveAttribute('data-frame', '100');

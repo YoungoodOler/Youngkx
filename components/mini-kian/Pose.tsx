@@ -215,6 +215,7 @@ export function Arm({
   side = 1,
   marks = false,
   tap,
+  idleTap,
   sleeve = true,
 }: {
   shoulder: Point;
@@ -225,6 +226,7 @@ export function Arm({
   side?: number;
   marks?: boolean;
   tap?: number;
+  idleTap?: 'near' | 'far';
   sleeve?: boolean;
 }) {
   const line = `M${elbow}L${wrist}`;
@@ -235,7 +237,11 @@ export function Arm({
   return (
     <g data-arm={side}>
       <path d={upper} strokeLinecap={cap} strokeWidth="40" />
-      <g transform={tap ? `rotate(${tap} ${elbow[0]} ${elbow[1]})` : undefined}>
+      <g
+        data-idle-tap={idleTap}
+        style={tap ? { transformOrigin: `${elbow[0]}px ${elbow[1]}px` } : undefined}
+        transform={tap ? `rotate(${tap})` : undefined}
+      >
         <path d={line} strokeWidth="40" />
         <path d={line} strokeWidth="29" stroke={skin} />
         <g transform={`${at(wrist)} rotate(${rotation}) scale(${side * handScale} ${handScale})`}>

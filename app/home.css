@@ -68,7 +68,21 @@
 html[data-theme='dark'] .kian-cel {
   filter: drop-shadow(1px 1px 0 #ffeac3a6) drop-shadow(-1px -1px 0 #ffeac3a6);
 }
+@keyframes kian-type {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(1deg);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .intro-art [data-idle-tap] {
+    animation: kian-type 180ms ease-in-out infinite alternate;
+  }
+  .intro-art [data-idle-tap='far'] {
+    animation-direction: alternate-reverse;
+  }
   /* Hold the entire scene at its original position through the wave. */
   .intro-sequence::after {
     content: '';

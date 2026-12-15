@@ -39,7 +39,7 @@ function useScene(topic: boolean) {
       if (y < landing) return 31 + 19 * progress(y, takeoff, landing);
       return 50 + 45 * progress(y, landing, range);
     }
-    // All poses, including typing, are sampled at the current scroll offset.
+    // At frame zero CSS animates the forearms independently of scroll.
     // A large jump goes straight to the matching pose, with no playback queue.
     function draw() {
       const frame = reduced.matches
