@@ -119,9 +119,20 @@ test('首页插画从侧脸打字转到正面落下，抓住文章上沿，再�
     [37, 'front'],
     [41, 'front'],
     [42, 'front'],
+    [46, 'front'],
     [49, 'front'],
   ] as const) {
     await seek(frame);
+    if (frame === 46 || frame === 49) {
+      const sequence = page.locator('.intro-sequence');
+      await expect(sequence).toHaveCSS('overflow-y', 'clip');
+      await expect(art.locator('svg > g').first()).not.toHaveAttribute('clip-path');
+      const bounds = (await sequence.boundingBox())!;
+      expect(bounds.y + bounds.height).toBeCloseTo(
+        (await page.locator('#posts').boundingBox())!.y,
+        1,
+      );
+    }
     await expect(face).toHaveAttribute('data-view', view);
     const height = await face.evaluate(
       (el) => el.closest('svg > g > g')!.getBoundingClientRect().height,

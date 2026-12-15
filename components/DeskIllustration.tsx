@@ -152,7 +152,8 @@ export default function DeskIllustration() {
     >
       <svg viewBox="0 0 640 560" className="kian-cel">
         <Paper />
-        <g clipPath={seated ? undefined : 'url(#kian-edge)'}>
+        {/* Once the hands land, clip only the body so the fingers overlap the divider. */}
+        <g clipPath={frame >= 50 ? 'url(#kian-edge)' : undefined}>
           {frame < 35 && (
             <g
               transform={`translate(320 ${floor}) translate(-310 -354)`}

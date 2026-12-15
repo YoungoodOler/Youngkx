@@ -89,6 +89,10 @@ html[data-theme='dark'] .kian-cel {
     display: block;
     height: clamp(1320px, 180svh, 2250px);
   }
+  /* The sticky drawing can still be above the article divider during descent. */
+  .intro-sequence:has(.intro-art[data-scene='jump']) {
+    overflow: clip;
+  }
   .intro {
     position: sticky;
     top: calc(var(--site-nav-height) - var(--intro-rise, 0px));
