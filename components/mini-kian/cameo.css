@@ -1,0 +1,40 @@
+.directory-header {
+  position: relative;
+}
+svg.kian-cameo {
+  position: absolute;
+  display: block;
+  width: clamp(102px, 10.5vw, 158px);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  /* The seat is at y=0, four fifths down the viewBox. */
+  bottom: 0;
+  left: 73%;
+  transform: translate(-50%, 20%);
+}
+html[data-theme='dark'] .kian-cameo {
+  filter: drop-shadow(1px 1px 0 #ffeac399) drop-shadow(-1px -1px 0 #ffeac399);
+}
+@media (max-width: 920px) {
+  .directory-header[data-page='repo'] .repo-summary {
+    margin-right: 33%;
+  }
+}
+@media (max-width: 760px) {
+  .directory-header:not([data-page='links'])::after {
+    visibility: hidden;
+  }
+  .directory-header .kian-cameo {
+    width: clamp(76px, 22vw, 110px);
+    left: auto;
+    right: 0;
+    transform: translateY(20%);
+  }
+  .directory-header[data-page='links'] .kian-cameo {
+    right: 26%;
+  }
+  .directory-header[data-page='repo'] .repo-summary {
+    margin-right: clamp(74px, 21vw, 104px);
+  }
+}

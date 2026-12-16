@@ -192,6 +192,18 @@ async function downloadFile(request: Request, bucket: R2Bucket, key: string, fil
   const contentType = preview ? filePreviewType(file.name) : 'application/octet-stream';
   if (!contentType)
     return jsonResponse({ error: 'Preview is not available for this file type.' }, 415);
+  return serveObject(request, bucket, key, file.name, contentType, preview);
+}
+
+export async function serveObject(
+  request: Request,
+  bucket: R2Bucket,
+  key: string,
+  name: string,
+  contentType: string,
+  inline: boolean,
+  cacheControl = 'no-store',
+) {
   let range: R2Range | undefined;
   let size: number | undefined;
   let metadata: R2Object | null | undefined;
@@ -226,7 +238,7 @@ async function downloadFile(request: Request, bucket: R2Bucket, key: string, fil
       ? (metadata ?? (await bucket.head(key)))
       : await bucket.get(key, { range });
   if (!object) return jsonResponse({ error: 'File not found.' }, 404);
-  const name = file.name;
+
   const fallback = name.replace(/[^a-zA-Z0-9._-]/g, '_');
   const encodedName = encodeURIComponent(name).replace(
     /[!'()*]/g,
@@ -234,10 +246,10 @@ async function downloadFile(request: Request, bucket: R2Bucket, key: string, fil
   );
   const headers = new Headers({
     'Content-Type': contentType,
-    'Content-Disposition': `${preview ? 'inline' : 'attachment'}; filename="${fallback}"; filename*=UTF-8''${encodedName}`,
+    'Content-Disposition': `${inline ? 'inline' : 'attachment'}; filename="${fallback}"; filename*=UTF-8''${encodedName}`,
     'Content-Length': String(range && 'length' in range ? range.length : object.size),
     'Accept-Ranges': 'bytes',
-    'Cache-Control': 'no-store',
+    'Cache-Control': cacheControl,
     ETag: object.httpEtag,
     'X-Content-Type-Options': 'nosniff',
     'X-Robots-Tag': 'noindex',

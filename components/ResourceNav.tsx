@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 const sections = [
   ['', 'Home'],
   ['articles', 'Articles'],
+  ['gallery', 'Gallery'],
   ['links', 'Links'],
   ['repo', 'Repo'],
   ['about', 'About'],

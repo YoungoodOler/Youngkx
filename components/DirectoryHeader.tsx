@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Cameo from './mini-kian/Cameo';
 import './directory-header.css';
 
 export default function DirectoryHeader({
@@ -14,6 +15,7 @@ export default function DirectoryHeader({
     <header className="directory-header shell" data-page={page}>
       <h1 id={`${page}-title`}>{title}</h1>
       {children != null && <div className="directory-details">{children}</div>}
+      <Cameo scene={page} />
     </header>
   );
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { articleSummaries, categorySummaries } from '@/lib/articles';
 import ArticleCover from './ArticleCover';
+import HomeGallery from './HomeGallery';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import Icon from './Icon';
@@ -91,6 +92,7 @@ export default function HomePage() {
               ))}
             </div>
           </section>
+          <HomeGallery />
           <section id="interactive-cards" aria-label="站点入口" className="shortcuts shell">
             <Link href="/links/" aria-label="打开友链" prefetch={false}>
               <span>友链与留言</span>Links

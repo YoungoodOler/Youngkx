@@ -507,7 +507,14 @@ test('首页和内页导航一致，手机菜单支持键盘退出', async ({ pa
       await expect(menu).toBeFocused();
       await menu.click();
     }
-    await expect(nav.getByRole('link')).toHaveText(['Home', 'Articles', 'Links', 'Repo', 'About']);
+    await expect(nav.getByRole('link')).toHaveText([
+      'Home',
+      'Articles',
+      'Gallery',
+      'Links',
+      'Repo',
+      'About',
+    ]);
     await nav.getByRole('link', { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp('/' + url + (url[0] === '#' ? '' : '/') + '$'));
     await expect(page.locator('.nav-links [aria-current]')).toHaveText(name);

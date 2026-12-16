@@ -1,0 +1,194 @@
+[
+  {
+    "id": "macau",
+    "title": "澳门暮色",
+    "subtitle": "港澳",
+    "alt": "暮色中的澳门天际线和跨海大桥",
+    "width": 1086,
+    "height": 1448
+  },
+  {
+    "id": "canal",
+    "title": "室内晴天",
+    "subtitle": "港澳",
+    "alt": "拱桥和运河旁的意式建筑",
+    "width": 1620,
+    "height": 2160
+  },
+  {
+    "id": "tower",
+    "title": "棕榈与铁塔",
+    "subtitle": "港澳",
+    "alt": "棕榈树和浅色楼房间的澳门巴黎人铁塔",
+    "width": 1620,
+    "height": 2160
+  },
+  {
+    "id": "sunlit",
+    "title": "金色时分",
+    "subtitle": "港澳",
+    "alt": "夕阳下的棕榈树和金色楼宇",
+    "width": 2160,
+    "height": 1620
+  },
+  {
+    "id": "maclehose-trail",
+    "title": "麦理浩径",
+    "subtitle": "港澳",
+    "alt": "树荫下的麦理浩径木路牌和落在碎石路上的人影",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "id": "victoria-harbour",
+    "title": "维港晚晴",
+    "subtitle": "港澳",
+    "alt": "夕阳照亮维多利亚港上的游艇和对岸的高楼",
+    "width": 1920,
+    "height": 1440
+  },
+  {
+    "id": "hk-crossing",
+    "title": "绿灯亮起",
+    "subtitle": "港澳",
+    "alt": "行人穿过香港街头的黄色斑马线，街道尽头露出一片海",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "id": "hk-tram",
+    "title": "电车窗外",
+    "subtitle": "港澳",
+    "alt": "从车窗望向阳光下的电车轨道、双层电车和红色出租车",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "id": "hk-corner",
+    "title": "转角楼",
+    "subtitle": "港澳",
+    "alt": "阳光照在街角白色旧楼的窗台上，背后是高耸的玻璃大厦",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "id": "hk-downhill",
+    "title": "沿坡而下",
+    "subtitle": "港澳",
+    "alt": "陡坡两旁的楼房和招牌之间，远处高楼映着蓝天",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "id": "hk-ridge",
+    "title": "山顶晚餐",
+    "subtitle": "港澳",
+    "alt": "汉堡盒后方，橙色晚霞映出层叠的山脊和远海",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "id": "bay",
+    "title": "山海之间",
+    "subtitle": "海",
+    "alt": "青山环绕的白沙滩与碧蓝海湾",
+    "width": 2560,
+    "height": 1920
+  },
+  {
+    "id": "shore",
+    "title": "浪抵礁石",
+    "subtitle": "海",
+    "alt": "浅色海浪冲向岸边黑色的礁石",
+    "width": 1620,
+    "height": 2160
+  },
+  {
+    "id": "headland",
+    "title": "岬角",
+    "subtitle": "海",
+    "alt": "从绿树掩映的山坡望向远处的海岛",
+    "width": 2160,
+    "height": 1620
+  },
+  {
+    "id": "panda",
+    "title": "树下小憩",
+    "subtitle": "成都",
+    "alt": "熊猫倚在木架下吃竹子",
+    "width": 1620,
+    "height": 2160
+  },
+  {
+    "id": "chengdu",
+    "title": "成都",
+    "subtitle": "成都",
+    "alt": "红褐色墙面上的成都二字",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "facade",
+    "title": "爬上楼顶",
+    "subtitle": "成都",
+    "alt": "成都街头攀上建筑的巨型熊猫",
+    "width": 1620,
+    "height": 2160
+  },
+  {
+    "id": "river",
+    "title": "江上晴空",
+    "subtitle": "城市漫游",
+    "alt": "蓝天和白云下的江面与大桥",
+    "width": 2160,
+    "height": 1620
+  },
+  {
+    "id": "after-dark",
+    "title": "夜行",
+    "subtitle": "城市漫游",
+    "alt": "夜色中被车灯照亮的人行道",
+    "width": 1620,
+    "height": 2160
+  },
+  {
+    "id": "island",
+    "title": "橘子洲头",
+    "subtitle": "城市漫游",
+    "alt": "晚霞中的橘子洲青年雕塑",
+    "width": 1648,
+    "height": 1080
+  },
+  {
+    "id": "dessert",
+    "title": "莓果与白瓷",
+    "subtitle": "美食",
+    "alt": "白瓷盘里的莓果甜点",
+    "width": 2160,
+    "height": 1715
+  },
+  {
+    "id": "dumplings",
+    "title": "一碟煎饺",
+    "subtitle": "美食",
+    "alt": "蓝白瓷盘里的煎饺和筷子",
+    "width": 1620,
+    "height": 2160
+  },
+  {
+    "id": "noodles",
+    "title": "热汤",
+    "subtitle": "美食",
+    "alt": "红汤面上的煎蛋和绿叶菜",
+    "width": 1620,
+    "height": 2160
+  },
+  {
+    "id": "bowl",
+    "title": "拌饭",
+    "subtitle": "美食",
+    "alt": "黑碗里分区盛放的配菜与米饭",
+    "width": 1620,
+    "height": 2160
+  }
+]

@@ -1,0 +1,119 @@
+.home-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(44px, 4.4vw, 72px);
+  padding-block: clamp(38px, 3.4vw, 56px) clamp(54px, 5vw, 86px);
+  border-top: 1px solid var(--line);
+}
+
+.media-strip {
+  display: flex;
+  gap: clamp(14px, 1.5vw, 26px);
+}
+.media-strip > * {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: inherit;
+  text-align: left;
+}
+.home-albums button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: zoom-in;
+}
+.home-frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  width: 100%;
+  background: var(--surface);
+  border-radius: 14px;
+}
+.home-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.home-duration {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 5px 8px;
+  background: #04060bb8;
+  color: white;
+  border-radius: 6px;
+  font: 400 12px var(--mono);
+}
+.home-duration i {
+  width: 7px;
+  height: 9px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.media-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.media-caption strong {
+  font: 650 clamp(16px, 1.34vw, 21px)/1.4 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.media-strip > :is(:hover, :focus-visible) strong {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-frame {
+    transition: transform 0.3s ease;
+  }
+  .media-strip > :is(:hover, :focus-visible) .home-frame {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 760px) {
+  .home-gallery {
+    padding-block: 32px 42px;
+    gap: 32px;
+  }
+  .media-strip {
+    --row-height: min(40vw, 220px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: -6px calc(-1 * var(--shell-gutter));
+    padding: 6px var(--shell-gutter);
+    scroll-padding-inline: var(--shell-gutter);
+  }
+  .home-albums {
+    --row-height: min(43vw, 210px);
+  }
+  .media-strip > * {
+    flex: 0 0 calc(var(--row-height) * var(--ratio));
+    scroll-snap-align: start;
+    gap: 10px;
+  }
+  .home-frame {
+    border-radius: 10px;
+  }
+  .media-caption {
+    font-size: 12px;
+  }
+  .home-duration {
+    bottom: 8px;
+    right: 8px;
+    font-size: 11px;
+  }
+}

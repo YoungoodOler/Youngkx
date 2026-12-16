@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState } from 'react';
+import thought from '@/content/首页泡泡.json';
 import AtDesk, { Desk, takeoffNeck } from './mini-kian/AtDesk';
 import { Paper, ease, progress } from './mini-kian/Drawing';
 import { Grips, Jump, Ledge, reach, sink } from './mini-kian/InMotion';
@@ -106,6 +107,44 @@ function useScene(topic: boolean) {
   return { ref, ...scene };
 }
 
+const thoughts = Object.entries(thought.内容);
+
+function DeskThought() {
+  const [open, setOpen] = useState(false);
+  return (
+    <button
+      type="button"
+      className="desk-thought"
+      aria-label={thought.标题}
+      aria-expanded={open}
+      aria-describedby={open ? 'desk-thought-text' : undefined}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') setOpen(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse') setOpen(false);
+      }}
+      onClick={() => setOpen((visible) => !visible)}
+      onBlur={() => setOpen(false)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setOpen(false);
+      }}
+    >
+      <span className="thought-bubble" id="desk-thought-text" aria-hidden={!open}>
+        <strong>
+          {thought.标题} <time dateTime={thought.月份.replace('.', '-')}>{thought.月份}</time>
+        </strong>
+        {thoughts.map(([label, value]) => (
+          <span key={label}>
+            <span>{label}</span>
+            {value}
+          </span>
+        ))}
+      </span>
+    </button>
+  );
+}
+
 export default function DeskIllustration() {
   const { ref, frame, height, offset } = useScene(false);
   const jump = progress(frame, 36, 50);
@@ -146,11 +185,10 @@ export default function DeskIllustration() {
     <div
       ref={ref}
       className={seated ? 'intro-art seated' : 'intro-art'}
-      aria-hidden="true"
       data-frame={Math.round(frame)}
       data-scene={scene}
     >
-      <svg viewBox="0 0 640 560" className="kian-cel">
+      <svg viewBox="0 0 640 560" className="kian-cel" aria-hidden="true">
         <Paper />
         {/* Once the hands land, clip only the body so the fingers overlap the divider. */}
         <g clipPath={frame >= 50 ? 'url(#kian-edge)' : undefined}>
@@ -174,6 +212,7 @@ export default function DeskIllustration() {
           </g>
         )}
       </svg>
+      {scene === 'typing' && <DeskThought />}
     </div>
   );
 }

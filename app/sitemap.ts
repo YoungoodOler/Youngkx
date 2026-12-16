@@ -20,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.6,
     },
+    { url: absoluteUrl('/gallery/'), changeFrequency: 'monthly', priority: 0.7 },
+    { url: absoluteUrl('/gallery/photos/'), changeFrequency: 'weekly', priority: 0.7 },
     { url: absoluteUrl('/about/'), changeFrequency: 'monthly', priority: 0.5 },
     {
       url: absoluteUrl('/repo/'),

@@ -1,3 +1,4 @@
+import { listGallery } from './gallery';
 import {
   createDefaultFriendLinksPayload,
   friendLinksRevision,
@@ -5,7 +6,7 @@ import {
   type UsefulLinksPayload,
 } from '../lib/useful-links';
 
-import { handleFilesApi } from './files';
+import { handleFilesApi, serveObject } from './files';
 import { handleArticleInteractionsApi } from './article-interactions';
 import { sendPendingCommentEmails } from './comment-emails';
 import { authorizeManagement, handleAdmin } from './admin';
@@ -125,6 +126,46 @@ const worker = {
       if (url.hostname === 'youngkx.cn') url.hostname = 'www.youngkx.cn';
       if (oldArchive) url.pathname = '/articles/';
       return Response.redirect(url.toString(), 308);
+    }
+
+    if (url.pathname === '/api/gallery') {
+      if (request.method !== 'GET')
+        return new Response(null, { status: 405, headers: { Allow: 'GET' } });
+      try {
+        return await listGallery(env.FILES);
+      } catch {
+        return jsonResponse({ error: '暂时无法读取影像馆，请稍后重试。' }, 503);
+      }
+    }
+    if (url.pathname === '/api/gallery/uploads') return new Response(null, { status: 410 });
+    if (url.pathname.startsWith('/media/gallery/')) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+      }
+      const name = url.pathname.slice('/media/gallery/'.length);
+      const image = /^(u-[a-f0-9-]{36})(-thumb)?\.webp$/.exec(name);
+      if (image) {
+        const key = (image[2] ? 'gallery/covers/' : 'gallery/') + image[1] + '.webp';
+        return serveObject(
+          request,
+          env.FILES,
+          key,
+          name,
+          'image/webp',
+          true,
+          'public, max-age=86400',
+        );
+      }
+      if (!/^[a-z0-9-]+\.mp4$/.test(name)) return new Response(null, { status: 404 });
+      return serveObject(
+        request,
+        env.FILES,
+        'gallery/' + name,
+        name,
+        'video/mp4',
+        true,
+        'public, max-age=3600',
+      );
     }
 
     if (url.pathname === '/api/admin') {

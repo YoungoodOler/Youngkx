@@ -57,10 +57,100 @@
 }
 /* The seated pose occupies 478 drawing units. Leave room for takeoff
    and cap the size on tall screens independently of card font loading. */
+.intro-art > * {
+  --cel-width: min(97cqw, calc(43cqh * 640 / 478), calc(37cqw + 170px));
+}
 .intro-art .kian-cel {
   left: 50%;
   transform: translateX(-50%);
-  width: min(97cqw, calc(43cqh * 640 / 478), calc(37cqw + 170px));
+  width: var(--cel-width);
+}
+.desk-thought {
+  position: absolute;
+  left: calc(50% - var(--cel-width) * 0.29);
+  bottom: 23%;
+  width: calc(var(--cel-width) * 0.41);
+  height: calc(var(--cel-width) * 0.75);
+  padding: 0;
+  border: none;
+  border-radius: 35%;
+  background: transparent;
+  color: var(--ink);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.desk-thought:focus-visible {
+  outline: 2px dashed var(--accent);
+}
+.thought-bubble {
+  /* Keep the dots near his hair when the viewport limits the bubble's offset. */
+  --shift: min(var(--cel-width) * 0.39, 50cqw + var(--shell-gutter) - 148px);
+  --tail: calc(50% - var(--shift) + var(--cel-width) * 0.12);
+  position: absolute;
+  bottom: calc(100% + 20px);
+  left: calc(71% + var(--shift));
+  width: min(262px, 98cqw);
+  padding: 14px 21px 16px;
+  background: var(--surface);
+  border: 2px solid;
+  border-radius: 35px 42px 32px 39px / 31px 33px 38px 35px;
+  box-shadow: 3px 4px 0 var(--line);
+  font: 600 14px/1.65 var(--sans);
+  text-align: left;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform-origin: var(--tail) bottom;
+  transform: translate(-50%, 8px) scale(0.94);
+}
+.desk-thought[aria-expanded='true'] .thought-bubble {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.thought-bubble::before,
+.thought-bubble::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border: inherit;
+  border-radius: 50%;
+  top: calc(100% + 4px);
+  left: var(--tail);
+  width: 14px;
+  height: 11px;
+}
+.thought-bubble::after {
+  top: calc(100% + 16px);
+  left: calc(var(--tail) - 15px);
+  width: 8px;
+  height: 7px;
+}
+.thought-bubble strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+.thought-bubble time {
+  color: var(--accent);
+  font: 12px var(--mono);
+}
+.thought-bubble > span {
+  display: flex;
+  gap: 16px;
+}
+.thought-bubble > span > span {
+  color: var(--muted);
+  font-weight: 400;
+}
+@container (max-height: 650px) {
+  .thought-bubble {
+    line-height: 1.4;
+    padding-block: 10px;
+  }
 }
 .intro-art.seated .kian-cel {
   bottom: 23%;
@@ -77,6 +167,12 @@ html[data-theme='dark'] .kian-cel {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .thought-bubble {
+    transition:
+      opacity 180ms,
+      transform 220ms ease-out,
+      visibility 180ms;
+  }
   .intro-art [data-idle-tap] {
     animation: kian-type 180ms ease-in-out infinite alternate;
   }
@@ -400,8 +496,8 @@ html[data-theme='dark'] .kian-cel {
     width: min(100%, 440px);
     height: clamp(306px, 84vw, 400px);
   }
-  .intro-art .kian-cel {
-    width: min(97cqw, calc(49cqh * 640 / 478));
+  .intro-art > * {
+    --cel-width: min(97cqw, calc(49cqh * 640 / 478));
   }
   .intro-copy {
     text-align: center;

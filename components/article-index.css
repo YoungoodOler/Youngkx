@@ -319,7 +319,7 @@ html[data-theme='light'] .articles-page {
     padding-bottom: 64px;
   }
   .archive-toolbar {
-    padding-block: 9px;
+    padding-block: clamp(18px, 5.5vw, 25px) 9px;
     gap: 12px;
   }
   .archive-toolbar [role='group'] {

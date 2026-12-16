@@ -577,7 +577,14 @@ test('友链、Repo 及管理页顶栏都有相互跳转入口', async ({ page }
       await expect(home).toBeHidden();
       await menu.click();
     }
-    await expect(nav.getByRole('link')).toHaveText(['Home', 'Articles', 'Links', 'Repo', 'About']);
+    await expect(nav.getByRole('link')).toHaveText([
+      'Home',
+      'Articles',
+      'Gallery',
+      'Links',
+      'Repo',
+      'About',
+    ]);
     await expect(nav).toBeVisible();
     await expect(
       nav.getByRole('link', {
