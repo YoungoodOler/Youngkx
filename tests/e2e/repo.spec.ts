@@ -75,6 +75,14 @@ test('公开仓库按说明搜索、筛选、排序并下载，深浅主题均�
   await expect(page.getByText('YOUNGKX / FILE REPOSITORY', { exact: true })).toHaveCount(0);
   await expect(page.locator('.repo-breadcrumb')).toHaveCount(0);
   await expect(page.locator('.repo-file-row')).toHaveCount(2);
+  const figure = page.locator('.directory-header .kian-cameo');
+  const box = await figure.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(testInfo.project.use.isMobile ? 76 : 102);
+  expect(box!.width).toBeCloseTo(box!.height);
+  const bodyFont = await page.locator('body').evaluate((body) => getComputedStyle(body).fontFamily);
+  for (const selector of ['#repo-title', '.repo-summary', '.repo-sort', '.repo-download']) {
+    await expect(page.locator(selector).first()).toHaveCSS('font-family', bodyFont);
+  }
   await expect(page.locator('.repo-file-list')).not.toContainText('notes.md');
   await expect(page.getByRole('button', { name: 'Open folder 课程资料' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Open folder 课程资料' })).toHaveAttribute(

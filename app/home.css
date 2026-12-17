@@ -32,6 +32,7 @@
 }
 .intro-copy {
   min-width: 0;
+  justify-self: center;
 }
 .intro-art {
   container-type: size;
@@ -500,6 +501,7 @@ html[data-theme='dark'] .kian-cel {
     --cel-width: min(97cqw, calc(49cqh * 640 / 478));
   }
   .intro-copy {
+    justify-self: stretch;
     text-align: center;
   }
   .intro-copy h1 {

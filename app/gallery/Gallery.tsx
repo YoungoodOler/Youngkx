@@ -1,6 +1,5 @@
 'use client';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { filmPoster, galleryImage, groupFilms, type Photo, type Work } from './media';
 import { useGallery } from './useGallery';
@@ -38,43 +37,6 @@ export default function Gallery({ photography = false }: { photography?: boolean
   }
   return (
     <>
-      <div className="gallery-heading shell">
-        <h1>
-          影像馆 <small>Gallery</small>
-        </h1>
-        <nav aria-label="影像分类" className="gallery-filters">
-          <Link href="/gallery/" aria-current={!photography ? 'page' : undefined}>
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              aria-hidden="true"
-            >
-              <rect x="2" y="4" width="20" height="16" rx="4" />
-              <path d="M10 9l5 3-5 3Z" fill="currentColor" />
-            </svg>
-            视频
-          </Link>
-          <Link href="/gallery/photos/" aria-current={photography ? 'page' : undefined}>
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              aria-hidden="true"
-            >
-              <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
-              <circle cx="12" cy="13" r="4" />
-            </svg>
-            摄影
-          </Link>
-        </nav>
-      </div>
       {unavailable && <p className="shell">暂时无法获取新作品，请稍后刷新。</p>}
       {photography ? (
         <PhotoWall

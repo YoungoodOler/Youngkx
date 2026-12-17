@@ -151,6 +151,7 @@ export default function DeskIllustration() {
   // The desk and the wordmark share the page coordinate system. Only
   // the character leaves the desk, starting at this same baseline.
   const seated = frame <= 31;
+  const deskVisible = frame < 35;
   const floor = seated ? 560 : 560 - height * 0.23;
   const [neckX, neckY] = takeoffNeck;
   const startX = 320 + (neckX - 310);
@@ -192,7 +193,7 @@ export default function DeskIllustration() {
         <Paper />
         {/* Once the hands land, clip only the body so the fingers overlap the divider. */}
         <g clipPath={frame >= 50 ? 'url(#kian-edge)' : undefined}>
-          {frame < 35 && (
+          {deskVisible && (
             <g
               transform={`translate(320 ${floor}) translate(-310 -354)`}
               opacity={1 - ease(frame, 31, 35)}
@@ -212,7 +213,7 @@ export default function DeskIllustration() {
           </g>
         )}
       </svg>
-      {scene === 'typing' && <DeskThought />}
+      {deskVisible && <DeskThought />}
     </div>
   );
 }

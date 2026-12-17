@@ -108,6 +108,8 @@ export default function FileRepository() {
           : Date.parse(b.uploadedAt) - Date.parse(a.uploadedAt),
     );
   }, [listing.files, query, activeFolderId, sort, searchActive]);
+  const showControls =
+    listing.settings.publicEnabled && (listing.folders.length > 0 || listing.files.length > 0);
   const totalSize = listing.files.reduce((sum, file) => sum + file.size, 0);
   const latest = listing.files.reduce<string | null>(
     (date, file) => (!date || file.uploadedAt > date ? file.uploadedAt : date),
@@ -172,51 +174,43 @@ export default function FileRepository() {
         aria-labelledby="repo-files-title"
         aria-busy={loading}
       >
-        <div className="repo-library-heading">
-          <div>
-            <span className="repo-eyebrow">01 / THE COLLECTION</span>
-            <h2 id="repo-files-title">
-              Files<span>.</span>
-            </h2>
+        <h2 id="repo-files-title" className="sr-only">
+          Files
+        </h2>
+        {showControls && (
+          <div className="repo-toolbar">
+            <FolderBrowser
+              folders={listing.folders}
+              selectedId={searchActive ? null : (activeFolderId ?? null)}
+              onSelect={(id) => {
+                setFolderId(id);
+                setQuery('');
+              }}
+            />
+            <div className="repo-controls">
+              <label className="repo-search">
+                <RepoIcon kind="search" />
+                <input
+                  type="search"
+                  aria-label="Search files"
+                  placeholder="Search all folders…"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+              </label>
+              <select
+                className="repo-sort"
+                aria-label="Sort files"
+                value={sort}
+                onChange={(event) => setSort(event.target.value)}
+              >
+                <option value="newest">Newest first</option>
+                <option value="name">Name A–Z</option>
+                <option value="size">Largest first</option>
+              </select>
+            </div>
           </div>
-        </div>
-        {listing.settings.publicEnabled &&
-          (listing.folders.length > 0 || listing.files.length > 0) && (
-            <>
-              <div className="repo-controls">
-                <label className="repo-search">
-                  <RepoIcon kind="search" />
-                  <input
-                    type="search"
-                    aria-label="Search files"
-                    placeholder="Search all folders…"
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                  />
-                </label>
-                <label className="repo-sort">
-                  Sort by
-                  <select
-                    aria-label="Sort files"
-                    value={sort}
-                    onChange={(event) => setSort(event.target.value)}
-                  >
-                    <option value="newest">Newest first</option>
-                    <option value="name">Name A–Z</option>
-                    <option value="size">Largest first</option>
-                  </select>
-                </label>
-              </div>
-              <FolderBrowser
-                folders={listing.folders}
-                selectedId={searchActive ? null : (activeFolderId ?? null)}
-                onSelect={(id) => {
-                  setFolderId(id);
-                  setQuery('');
-                }}
-              />
-            </>
-          )}
+        )}
         {error && (
           <div className="repo-notice repo-notice--error" role="alert">
             <span>{error}</span>
@@ -258,16 +252,15 @@ export default function FileRepository() {
         ) : files.length ? (
           <>
             <div className="repo-list-head" aria-hidden="true">
-              <span>FILE / DESCRIPTION</span>
-              <span>SIZE</span>
-              <span>ADDED</span>
-              <span>DOWNLOAD</span>
+              <span>File name</span>
+              <span>Size</span>
+              <span>Added</span>
             </div>
             <ul className="repo-file-list">
               {files.map((file) => (
                 <li className="repo-file-row" key={file.id} onPointerMove={trackRowPointer}>
                   <div className="repo-file-copy">
-                    <span className="repo-file-icon">
+                    <span className="repo-file-icon" aria-hidden="true">
                       <RepoIcon />
                       <small>{fileExtension(file.name).slice(0, 5) || 'FILE'}</small>
                     </span>

@@ -110,6 +110,7 @@ export function RepoIcon({
   };
   return (
     <svg
+      className="repo-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

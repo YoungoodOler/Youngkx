@@ -16,11 +16,6 @@ svg.kian-cameo {
 html[data-theme='dark'] .kian-cameo {
   filter: drop-shadow(1px 1px 0 #ffeac399) drop-shadow(-1px -1px 0 #ffeac399);
 }
-@media (max-width: 920px) {
-  .directory-header[data-page='repo'] .repo-summary {
-    margin-right: 33%;
-  }
-}
 @media (max-width: 760px) {
   .directory-header:not([data-page='links'])::after {
     visibility: hidden;
@@ -33,8 +28,5 @@ html[data-theme='dark'] .kian-cameo {
   }
   .directory-header[data-page='links'] .kian-cameo {
     right: 26%;
-  }
-  .directory-header[data-page='repo'] .repo-summary {
-    margin-right: clamp(74px, 21vw, 104px);
   }
 }

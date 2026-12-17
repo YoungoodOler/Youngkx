@@ -54,6 +54,8 @@ test('首页插画从侧脸打字转到正面落下，抓住文章上沿，再�
   expect(takeoff).toBeGreaterThan(800);
   expect(landing - takeoff).toBeGreaterThan(550);
   const stool = art.locator('[data-seat]');
+  const thought = art.locator('.desk-thought');
+  const bubble = thought.locator('.thought-bubble');
   const positions = () =>
     art.evaluate((el) => {
       const seat = el.querySelector('[data-seat]')!.getBoundingClientRect();
@@ -115,6 +117,7 @@ test('首页插画从侧脸打字转到正面落下，抓住文章上沿，再�
     [29, 'front'],
     [31, 'front'],
     [32, 'front'],
+    [34, 'front'],
     [36, 'front'],
     [37, 'front'],
     [41, 'front'],
@@ -123,6 +126,25 @@ test('首页插画从侧脸打字转到正面落下，抓住文章上沿，再�
     [49, 'front'],
   ] as const) {
     await seek(frame);
+    if (frame === 2) {
+      await expect(bubble).toBeHidden();
+      await thought.hover();
+    }
+    if (frame === 17) {
+      await page.mouse.move(0, 0);
+      await expect(bubble).toBeHidden();
+      await thought.hover();
+    }
+    if (frame >= 2 && frame <= 34) {
+      await expect(stool).toBeVisible();
+      await expect(thought).toHaveAttribute('aria-expanded', 'true');
+      await expect(bubble).toBeVisible();
+    }
+    if (frame === 36) {
+      await expect(stool).toHaveCount(0);
+      await expect(thought).toHaveCount(0);
+      await page.mouse.move(0, 0);
+    }
     if (frame === 46 || frame === 49) {
       const sequence = page.locator('.intro-sequence');
       await expect(sequence).toHaveCSS('overflow-y', 'clip');
@@ -263,6 +285,7 @@ test('首页插画从侧脸打字转到正面落下，抓住文章上沿，再�
   await expect(face).toHaveAttribute('data-view', 'front');
   await seek(0);
   await expect(face).toHaveAttribute('data-view', 'profile');
+  await expect(thought).toHaveAttribute('aria-expanded', 'false');
   await expect(topic).toHaveAttribute('data-frame', '0');
 });
 

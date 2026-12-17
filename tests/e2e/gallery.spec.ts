@@ -2,6 +2,50 @@ import { expect, test } from '@playwright/test';
 import photos from '../../app/gallery/photos.json';
 import { films } from '../../app/gallery/media';
 
+test('影像分类水滴可中途折返，后退与减少动态效果时选中项跟随页面', async ({ page }) => {
+  const ready = page.waitForResponse('**/api/gallery');
+  await page.goto('/gallery/');
+  await ready;
+  const nav = page.getByRole('navigation', { name: '影像分类' });
+  const video = nav.getByRole('link', { name: '视频' });
+  const photos = nav.getByRole('link', { name: '摄影' });
+  const liquid = nav.locator('.gallery-liquid');
+  await expect(video).toHaveAttribute('aria-current', 'page');
+  await expect(liquid).toBeHidden();
+
+  // Pause the droplet timeline so the second click always lands in mid-flight.
+  const now = Date.now();
+  await page.clock.install({ time: now });
+  await page.clock.pauseAt(now + 1000);
+  await photos.click();
+  await expect(photos).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.photo-wall')).toBeVisible();
+  await page.clock.runFor(340);
+  await expect(liquid).toBeVisible();
+  const mask = nav.locator('mask path');
+  const midway = await mask.getAttribute('d');
+  expect(midway?.match(/M/g)).toHaveLength(15);
+  await video.click();
+  await expect(video).toHaveAttribute('aria-current', 'page');
+  await expect(mask).toHaveAttribute('d', midway!);
+  await page.clock.runFor(400);
+  await expect(liquid).toBeHidden();
+  await expect(page.locator('.gallery-stage')).toBeVisible();
+
+  await page.goBack();
+  await expect(photos).toHaveAttribute('aria-current', 'page');
+  await expect(liquid).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(liquid).toBeHidden();
+  await video.focus();
+  await page.keyboard.press('Enter');
+  await expect(video).toHaveAttribute('aria-current', 'page');
+  await expect(liquid).toBeHidden();
+  expect(await page.locator('.gallery-content').evaluate((el) => el.getAnimations().length)).toBe(
+    0,
+  );
+});
+
 test('视频依分类分行，精选与列表封面铺满卡片', async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/gallery/');
