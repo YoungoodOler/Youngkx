@@ -13,7 +13,7 @@ const projects = [
   {
     name: 'Youngkx Blog',
     description: '用 Next.js 和 Cloudflare 搭建的个人博客，收录学习笔记和校园随笔。',
-    href: `${githubProfileUrl}/Youngkx.github.oi`,
+    href: `${githubProfileUrl}/Youngkx`,
     mark: 'blog',
   },
 ];

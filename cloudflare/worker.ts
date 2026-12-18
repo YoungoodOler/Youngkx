@@ -32,7 +32,7 @@ async function readLinks(env: Env): Promise<UsefulLinksPayload> {
 async function dispatchLinksPublish(token: string, updatedAt: string) {
   try {
     const response = await fetch(
-      'https://api.github.com/repos/YoungoodOler/Youngkx.github.oi/actions/workflows/publish-friend-links.yml/dispatches',
+      'https://api.github.com/repos/YoungoodOler/Youngkx/actions/workflows/publish-friend-links.yml/dispatches',
       {
         method: 'POST',
         headers: {

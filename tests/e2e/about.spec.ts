@@ -19,7 +19,7 @@ test('关于页直接展示个人简介、项目与个人经历，不加载首�
   );
   await expect(projects.getByRole('link', { name: /Youngkx Blog/ })).toHaveAttribute(
     'href',
-    githubProfileUrl + '/Youngkx.github.oi',
+    githubProfileUrl + '/Youngkx',
   );
   await expect(projects.getByRole('link', { name: /简单计算机/ })).toHaveCount(0);
   await expect(

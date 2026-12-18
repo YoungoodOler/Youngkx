@@ -125,7 +125,7 @@
 - 功能提交：`af5d798`（统一滚动与自然浮出）、`754dbee`（锚点即时定位）、`45a2acf`（圆润晶体与独立菱形过渡）。最终形变代码对应 Cloudflare Worker `youngkxblog` 的版本 `9f797e1a-d6ba-425e-8eb4-48b279aaa2d8`，自动构建为 `6ea36c10-d120-4deb-9c37-5495fb36f4b7`，发布时已承接 100% 流量；后续日志提交仅记录结果并触发相同功能代码的重建。
 - 正式站 `www.youngkx.cn`、文章与分类目录、常用链接及管理页、链接 API、C++ STL 正文、站点图标、robots.txt 和 sitemap.xml 均返回 200；根域名保持 308 跳转，不存在的地址返回 404。线上样式与本地验收构建一致，实际加载的场景脚本已确认包含圆润晶体、末段菱形和平滑明暗。
 - 线上连续浮出采样 133 帧，最大反向位移约 `0.016px`，卡片尺寸变化小于 `0.001px`；桌面端首段形变在约 `2376px` 完成，末段菱形从约 `3251px` 开始，手机端也已核对两个阶段互不重叠。
-- GitHub Actions [Quality #30](https://github.com/YoungoodOler/Youngkx.github.oi/actions/runs/39714868861) 在生产依赖审计阶段因 npm 官方审计接口返回 `503 Service Unavailable` 而失败，之后的远端类型、构建和浏览器检查未执行。本地通过结果与这次远端服务失败分别记录，不将其标记为远端全量检查通过。
+- GitHub Actions [Quality #30](https://github.com/YoungoodOler/Youngkx/actions/runs/39714868861) 在生产依赖审计阶段因 npm 官方审计接口返回 `503 Service Unavailable` 而失败，之后的远端类型、构建和浏览器检查未执行。本地通过结果与这次远端服务失败分别记录，不将其标记为远端全量检查通过。
 
 ## [2.6.2] - 2026-10-08
 
@@ -522,4 +522,4 @@
 ---
 
 - 正式网站：<https://www.youngkx.cn>
-- GitHub：<https://github.com/YoungoodOler/Youngkx.github.oi>
+- GitHub：<https://github.com/YoungoodOler/Youngkx>

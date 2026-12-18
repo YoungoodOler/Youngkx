@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.repository == 'YoungoodOler/Youngkx.github.oi' && github.ref == 'refs/heads/main'
+    if: github.repository == 'YoungoodOler/Youngkx' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
