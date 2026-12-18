@@ -318,7 +318,9 @@ test('评论与回复发送和分页后保持先后顺序，管理员可确认�
       .evaluateAll((elements) =>
         elements.map((element) => Number(element.getAttribute('data-comment-id'))),
       );
-  expect(await rootIds()).toEqual([...Array.from({ length: 25 }, (_, index) => index + 1), 1000]);
+  await expect
+    .poll(rootIds)
+    .toEqual([...Array.from({ length: 25 }, (_, index) => index + 1), 1000]);
 
   const thread = page.locator('.article-comment-thread[data-comment-id="1"]');
   await thread.getByRole('button', { name: '查看 25 条回复', exact: true }).click();
@@ -338,10 +340,9 @@ test('评论与回复发送和分页后保持先后顺序，管理员可确认�
       .evaluateAll((elements) =>
         elements.map((element) => Number(element.getAttribute('data-comment-id'))),
       );
-  expect(await replyIds()).toEqual([
-    ...Array.from({ length: 25 }, (_, index) => index + 101),
-    2000,
-  ]);
+  await expect
+    .poll(replyIds)
+    .toEqual([...Array.from({ length: 25 }, (_, index) => index + 101), 2000]);
 
   const guestEntry = page.getByRole('button', { name: '站长登录', exact: true });
   const ownerEntry = page.getByRole('button', { name: '站长操作', exact: true });
