@@ -546,6 +546,7 @@ test('首页导航友链和 Repo 入口可直接跳转', async ({ page }) => {
   await expect(resources.getByRole('link')).toHaveText([
     'Home',
     'Articles',
+    'Gallery',
     'Links',
     'Repo',
     'About',

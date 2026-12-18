@@ -305,13 +305,18 @@ test('相册封面依次弹入，悬停展开并在移开后复位', async ({ pa
   await expect(cards.nth(2)).toHaveAttribute('style', /rotate\(0deg\) scale\(1.06\)/);
   await expect.poll(left).toBeLessThan(initial - 50);
   await page.screenshot({ path: testInfo.outputPath('hover.png') });
+  await page.mouse.move(0, 0);
+  await expect(stack.locator('[data-active]')).toHaveCount(0);
+  await expect.poll(left).toBeCloseTo(initial, 0);
+
+  await cards.nth(2).hover({ force: true });
+  await expect(cards.nth(2)).toHaveAttribute('data-active', '');
   await cards.nth(2).click();
   await expect(page.getByRole('dialog')).toHaveAccessibleName('棕榈与铁塔');
   await expect(page).toHaveURL(/#tower$/);
   await page.keyboard.press('Escape');
-  await page.mouse.move(0, 0);
-  await expect(stack.locator('[data-active]')).toHaveCount(0);
-  await expect.poll(left).toBeCloseTo(initial, 0);
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(cards.nth(2)).toBeFocused();
 });
 
 test('弧形画廊向左循环时卡片保持连续', async ({ page }) => {
