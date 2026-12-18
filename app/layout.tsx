@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Archivo_Black, DM_Mono, Noto_Sans_SC, Noto_Serif_SC } from 'next/font/google';
 import './globals.css';
 import './admin-session.css';
-import SiteExperience from '@/components/SiteExperience';
-import { AdminSessionProvider } from '@/components/AdminSession';
+import SiteExperience from '@/components/site/SiteExperience';
+import { AdminSessionProvider } from '@/components/site/AdminSession';
 import { siteOrigin } from '@/lib/site';
 
 const monoFont = DM_Mono({

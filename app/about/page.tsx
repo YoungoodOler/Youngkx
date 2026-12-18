@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import About from '@/components/About';
-import SiteHeader from '@/components/SiteHeader';
-import SiteFooter from '@/components/SiteFooter';
+import About from './About';
+import SiteHeader from '@/components/site/SiteHeader';
+import SiteFooter from '@/components/site/SiteFooter';
 import './about.css';
 
 export const metadata: Metadata = {

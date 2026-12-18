@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import ArticlesPage from '@/components/ArticlesPage';
+import ArticlesPage from '@/components/articles/ArticlesPage';
 import { getArticleOpening } from '@/lib/article-opening';
 import { articleSummaries, getArticleByPath } from '@/lib/articles';
 

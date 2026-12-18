@@ -26,8 +26,6 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "framer-motion": "^12.23.9",
-    "gsap": "^3.15.1",
     "highlight.js": "11.12.0",
     "js-yaml": "^4.3.2",
     "katex": "0.18.10",
@@ -36,8 +34,7 @@
     "next": "15.5.29",
     "ogl": "1.0.11",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "three": "^0.178.0"
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.6",
@@ -46,7 +43,6 @@
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
-    "@types/three": "^0.178.0",
     "eslint": "9.39.5",
     "eslint-config-next": "15.5.22",
     "prettier": "3.9.6",

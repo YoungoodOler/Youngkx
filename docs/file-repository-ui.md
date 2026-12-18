@@ -16,9 +16,9 @@ Stored 会按容量自动使用 B、KiB、MiB、GiB，达到 1 GiB 后显示为 
 
 ## 前端结构
 
-`components/FileRepository.tsx` 提供公开列表，`components/FileRepositoryManager.tsx` 提供管理界面，`components/RepositoryShared.tsx` 提供页面外壳和请求处理。页面样式位于 `app/repo/repo.css`，复用站点主题变量和背景。
+`components/repo/FileRepository.tsx` 提供公开列表，`components/repo/FileRepositoryManager.tsx` 提供管理界面，`components/repo/RepositoryShared.tsx` 提供页面外壳和请求处理。页面样式位于 `app/repo/repo.css`，复用站点主题变量和背景。
 
-`components/ResourceNav.tsx` 复用资源导航；`components/repository-upload.ts` 处理单次和分片上传、重试、取消与进度。
+`components/site/ResourceNav.tsx` 复用资源导航；`components/repo/repository-upload.ts` 处理单次和分片上传、重试、取消与进度。
 
 首页专用样式位于 `app/home.css`，仅由 `app/page.tsx` 引入；公共样式保留在 `app/globals.css`。界面字体变量为 `--ui`，Cards 的颜色及高光变量为卡片作用域内的 `--tone` 和 `--glow`。
 

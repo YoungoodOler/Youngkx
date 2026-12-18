@@ -1,5 +1,5 @@
-import SiteHeader from '@/components/SiteHeader';
-import SiteFooter from '@/components/SiteFooter';
+import SiteHeader from '@/components/site/SiteHeader';
+import SiteFooter from '@/components/site/SiteFooter';
 import GallerySwitch from './GallerySwitch';
 import './gallery.css';
 

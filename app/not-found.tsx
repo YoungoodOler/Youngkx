@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import SiteFooter from '@/components/SiteFooter';
-import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/site/SiteFooter';
+import SiteHeader from '@/components/site/SiteHeader';
 
 export const metadata: Metadata = {
   title: '404 | Youngkx',

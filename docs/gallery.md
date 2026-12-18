@@ -95,7 +95,7 @@ ffmpeg -n -i "public/gallery/$id.webp" -vf "scale=w='min(800,iw)':h='min(800,ih)
 | 更换相册封面 | 把选中的照片移到相册第一位，保持相册之间的顺序。叠放使用组内前几张。                                                           |
 | 更换视频封面 | 同 ID 替换两张 WebP。`sail` 的推荐位另用 `feature.webp`，首页使用缩略图。                                                      |
 | 换视频文件   | 先保留可回退的旧副本，再替换同名 R2 对象，核对片长和封面。仅替换 MP4 且站点文件未变时无需部署整站。                            |
-| 调整首页     | [首页组件](../components/HomeGallery.tsx) 展示前三支视频和前五个相册的首图。第一支视频也是默认推荐。相册按首次出现排序。       |
+| 调整首页     | [首页组件](../components/home/HomeGallery.tsx) 展示前三支视频和前五个相册的首图。第一支视频也是默认推荐。相册按首次出现排序。  |
 | 下架         | 移除清单记录。下架后原文件直链可能仍可访问。用户要求删除公开文件时，再移除对应的站点资源或 R2 对象，保留用户电脑里的原始素材。 |
 
 下架前检查引用。`app/gallery/page.tsx` 和 `app/gallery/photos/page.tsx` 的分享预览分别引用 `feature.webp` 和 `bay.webp`。如果移除这些资源，先更新引用。移除最后一支影片前检查 [视频页](../app/gallery/Gallery.tsx) 对空列表的处理，避免访问不存在的推荐项。

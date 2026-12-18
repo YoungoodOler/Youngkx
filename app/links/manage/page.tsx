@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import LinksManager from '@/components/LinksManager';
+import LinksManager from '@/components/links/LinksManager';
 import './manager.css';
 import '../links.css';
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import LinksPage from '@/components/LinksPage';
+import LinksPage from '@/components/links/LinksPage';
 import { friendLinksPath, friendLinksTitle } from '@/lib/useful-links';
 import '../[year]/[...slug]/article-interactions.css';
 import './links.css';

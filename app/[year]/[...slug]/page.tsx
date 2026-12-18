@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getArticleArtwork } from '@/lib/article-artwork';
-import ArticleView from '@/components/ArticleView';
+import ArticleView from '@/components/articles/ArticleView';
 import { articles, getArticleByPath } from '@/lib/articles';
 import './article-shell.css';
 import './code-highlighting.css';

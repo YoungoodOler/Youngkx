@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import FileRepositoryManager from '@/components/FileRepositoryManager';
+import FileRepositoryManager from '@/components/repo/FileRepositoryManager';
 import '../repo.css';
 
 export const metadata: Metadata = {
