@@ -2,10 +2,10 @@
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
-    "package.json": "package-lock.json, .node-version",
-    ".prettierrc.json": ".prettierignore",
+    "package.json": "package-lock.json, .node-version, .prettierignore",
     "tsconfig.json": "next-env.d.ts"
   },
+  "eslint.options": { "overrideConfigFile": "config/eslint.config.mjs" },
   "files.exclude": {
     "**/.next": true,
     "**/.wrangler": true,

@@ -21,14 +21,14 @@
 | [public](public/)                       | 图片、字体等静态资源                                                                                                    |
 | [cloudflare](cloudflare/)               | Worker 入口、接口和数据库迁移                                                                                           |
 | [scripts](scripts/)                     | 素材生成、友链同步、性能检查和缓存清理                                                                                  |
-| [tests](tests/) · [config](config/)     | 单元测试、浏览器回归、测试数据和配置                                                                                    |
+| [tests](tests/) · [config](config/)     | 单元测试、浏览器回归、测试数据及 ESLint 和测试配置                                                                      |
 | [.github/workflows](.github/workflows/) | 质量检查与友链发布工作流                                                                                                |
 
 ## 验证与维护
 
 - `npm run check` 和 `npm run lint` 检查类型和代码规范。
 - `npm run test` 运行单元测试。先构建站点，再用 `npm run test:e2e` 检查桌面和手机端。
-- [操作维护指南](docs/操作维护指南.md) · [影像馆](docs/gallery.md) · [文章互动](docs/article-interactions.md) · [文件仓库界面](docs/file-repository-ui.md) · [文件仓库接口](docs/file-repository-api.md)
+- [更新日志](docs/CHANGELOG.md) · [操作维护指南](docs/操作维护指南.md) · [影像馆](docs/gallery.md) · [文章互动](docs/article-interactions.md) · [文件仓库界面](docs/file-repository-ui.md) · [文件仓库接口](docs/file-repository-api.md)
 
 ## 文章许可
 

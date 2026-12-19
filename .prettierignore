@@ -8,7 +8,8 @@ test-results
 package-lock.json
 content/articles.json
 content/posts
-CHANGELOG.md
+docs/CHANGELOG.md
+next-env.d.ts
 app/globals.css
 public/demos/simple-computer/index.html
 cloudflare/worker-configuration.d.ts

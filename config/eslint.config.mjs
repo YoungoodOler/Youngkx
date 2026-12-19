@@ -1,8 +1,9 @@
+import path from 'node:path';
 import { FlatCompat } from '@eslint/eslintrc';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 const compat = new FlatCompat({
-  baseDirectory: import.meta.dirname,
+  baseDirectory: path.resolve(import.meta.dirname, '..'),
 });
 
 export default defineConfig([

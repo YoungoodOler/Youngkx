@@ -8,10 +8,10 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run lint && next build",
     "clean": "node scripts/clean.mjs",
-    "check": "tsc --noEmit && tsc -p cloudflare/tsconfig.json --noEmit",
-    "lint": "eslint . --max-warnings=0",
+    "check": "next typegen && tsc --noEmit && tsc -p cloudflare/tsconfig.json --noEmit",
+    "lint": "eslint --config config/eslint.config.mjs . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run --config config/vitest.config.mts",
@@ -21,7 +21,7 @@
     "perf:check": "node scripts/check-performance-budget.mjs",
     "worker:types": "wrangler types cloudflare/worker-configuration.d.ts",
     "links:secret": "wrangler secret put LINKS_ADMIN_TOKEN",
-    "validate": "npm run check && npm run lint && npm run test && npm run build && npm run perf:check",
+    "validate": "npm run check && npm run test && npm run build && npm run perf:check",
     "deploy:dry": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy"
   },
@@ -66,5 +66,11 @@
     "esbuild@0.28.1": true,
     "unrs-resolver@1.12.2": true,
     "workerd@1.20260804.1": true
+  },
+  "prettier": {
+    "singleQuote": true,
+    "semi": true,
+    "trailingComma": "all",
+    "printWidth": 100
   }
 }
