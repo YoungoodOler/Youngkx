@@ -34,6 +34,8 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   return {
     title: `${article.title} | Youngkx`,
     description: article.excerpt,
+    // Keep article URLs private when loading third-party X previews.
+    ...(article.content.includes('data-x-post=') && { referrer: 'same-origin' as const }),
     alternates: { canonical },
     ...(article.parentPath && { robots: { index: false } }),
     openGraph: {

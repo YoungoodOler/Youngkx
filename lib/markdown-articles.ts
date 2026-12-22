@@ -25,10 +25,36 @@ type FrontMatterResult = {
 
 const frontMatterPattern = /^---[^\S\r\n]*\r?\n([\s\S]*?)\r?\n---[^\S\r\n]*(?:\r?\n|$)/;
 
+function xPostPreview(href: string, description = '') {
+  const match =
+    /^https?:\/\/(?:(?:www|mobile)\.)?(?:x|twitter)\.com\/([a-z0-9_]{1,15}|i\/web)\/status\/([1-9]\d{0,19})(?:\/video\/([1-4]))?\/?$/i.exec(
+      href.split(/[?#]/, 1)[0],
+    );
+  if (!match) return;
+  const [, user, id, index] = match;
+  const url = 'https://x.com/' + user + '/status/' + id + (index ? '/video/' + index : '');
+  const label = description
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+  const text = label ? `${label} · 查看 X 原帖` : '查看 X 原帖';
+  return `<span data-x-post="${id}" data-video-index="${index ?? 1}"><a href="${url}">${text}</a></span>`;
+}
+
 const markdown = new Marked({
   gfm: true,
   renderer: {
+    paragraph(token) {
+      const [link] = token.tokens;
+      if (token.tokens.length === 1 && link.type === 'link' && link.raw === link.href) {
+        const preview = xPostPreview(link.href);
+        if (preview) return '<p>' + preview + '</p>\n';
+      }
+      return false;
+    },
     image(token) {
+      const preview = xPostPreview(token.href, token.text);
+      if (preview) return preview;
       // Keep Marked's URL encoding, escaped description and optional title.
       const image = Renderer.prototype.image.call(this, token);
       if (!/\.(mp4|webm)$/i.test(token.href.split(/[?#]/, 1)[0])) return image;

@@ -233,6 +233,13 @@ html[data-theme='light'] .modern-article-content .ds-map-link {
   background: transparent;
   border: 0;
 }
+.modern-article-content [data-x-post] {
+  display: block;
+}
+.modern-article-content [data-x-post] video:not(.ready),
+.modern-article-content [data-x-post] video.ready + a {
+  display: none;
+}
 .modern-article-content video[data-article-video] {
   display: block;
   margin-inline: auto;

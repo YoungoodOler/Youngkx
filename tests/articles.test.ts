@@ -9,6 +9,28 @@ import { absoluteUrl } from '@/lib/site';
 import { getTagTitle, normalizeTag } from '@/lib/tag-titles';
 
 describe('Article videos', () => {
+  it('previews a standalone X post without sharing tracking parameters', () => {
+    const html = renderMarkdown('https://x.com/user/status/123?s=20&t=abc');
+    expect(html).toContain('data-x-post="123"');
+    expect(html).toContain('<a href="https://x.com/user/status/123">查看 X 原帖</a>');
+    expect(html).not.toContain('t=abc');
+  });
+
+  it('supports legacy Twitter hosts, escaped labels and a selected video', () => {
+    const html = renderMarkdown('![<test>](https://mobile.twitter.com/i/web/status/456/video/2)');
+    expect(html).toContain('data-x-post="456" data-video-index="2"');
+    expect(html).toContain('&lt;test&gt;');
+  });
+
+  it.each([
+    'https://x.com.example.org/user/status/123',
+    '[来源](https://x.com/user/status/123)',
+    '原帖 https://x.com/user/status/123',
+    'https://x.com/user/status/123/photo/1',
+  ])('keeps ordinary links intact: %s', (source) => {
+    expect(renderMarkdown(source)).not.toContain('data-x-post');
+  });
+
   it.each(['/media/articles/demo.mp4', 'https://cdn.example/demo.WEBM?v=1#t=2'])(
     'embeds %s with an escaped label and no eager autoplay',
     (url) => {
