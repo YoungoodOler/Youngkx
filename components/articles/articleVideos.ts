@@ -15,67 +15,63 @@ async function resolveXVideo(post: HTMLElement, signal: AbortSignal) {
 }
 
 export function observeArticleVideos(root: HTMLElement) {
-  const targets = root.querySelectorAll<HTMLElement>('video[data-article-video], [data-x-post]');
-  if (!targets.length) return;
+  const frames = root.querySelectorAll<HTMLElement>('[data-video-frame]');
+  if (!frames.length) return;
   const controller = new AbortController();
   const { signal } = controller;
-  const visible = new Set<HTMLElement>();
-  const previews = new Map<HTMLElement, HTMLVideoElement>();
-
-  function play(video: HTMLVideoElement) {
-    video.muted = true;
-    void video.play().catch((error) => {
-      if (error.name !== 'AbortError') video.controls = true;
-    });
-  }
-
-  async function load(post: HTMLElement) {
-    const video = document.createElement('video');
-    previews.set(post, video);
-    const src = await resolveXVideo(post, signal).catch(() => undefined);
-    if (!src || signal.aborted) return;
-    video.dataset.articleVideo = '';
-    video.loop = video.playsInline = video.muted = true;
-    video.setAttribute('aria-label', post.textContent || 'X 视频');
-    video.addEventListener(
-      'error',
-      () => {
-        video.removeAttribute('src');
-        video.remove();
-      },
-      { signal },
-    );
-    video.addEventListener('loadeddata', () => video.classList.add('ready'), { signal });
-    video.preload = 'none';
-    video.src = src;
-    post.prepend(video);
-    if (visible.has(post)) play(video);
-  }
-
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      const target = entry.target as HTMLElement;
-      const video = target instanceof HTMLVideoElement ? target : previews.get(target);
-      if (!entry.isIntersecting) {
-        visible.delete(target);
-        video?.pause();
-      } else {
-        visible.add(target);
-        if (video?.hasAttribute('src')) play(video);
-        else if (!video) void load(target);
-      }
+      const video = entry.target.querySelector('video');
+      if (!video?.hasAttribute('src')) continue;
+      if (entry.isIntersecting) void video.play().catch(() => {});
+      else video.pause();
     }
   });
-  targets.forEach((target) => observer.observe(target));
+
+  frames.forEach((frame) => {
+    const video = frame.querySelector('video')!;
+    const status = frame.querySelector<HTMLElement>('[role="status"]')!;
+    let timer: number | undefined;
+
+    function update(state: 'failed' | 'ready') {
+      clearTimeout(timer);
+      frame.dataset.state = state;
+      status.textContent = state === 'failed' ? '视频加载失败' : '';
+    }
+    video.addEventListener('error', () => update('failed'), { signal });
+    video.addEventListener('loadeddata', () => update('ready'), { signal });
+    if (video.error) update('failed');
+    else if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) update('ready');
+
+    const preload = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry.isIntersecting || signal.aborted) return;
+        preload.disconnect();
+        if (frame.hasAttribute('data-x-post') && !video.hasAttribute('src')) {
+          const src = await resolveXVideo(frame, signal).catch(() => undefined);
+          if (signal.aborted) return;
+          if (!src) return update('failed');
+          video.src = src;
+        }
+        if (!frame.dataset.state) {
+          video.preload = 'auto';
+          timer = window.setTimeout(() => update('failed'), 15000);
+        }
+        observer.observe(frame);
+      },
+      { rootMargin: '400px 0px' },
+    );
+    preload.observe(frame);
+    signal.addEventListener('abort', () => {
+      preload.disconnect();
+      clearTimeout(timer);
+      video.pause();
+      delete frame.dataset.state;
+      status.textContent = '视频加载中…';
+    });
+  });
   return () => {
     observer.disconnect();
     controller.abort();
-    targets.forEach((target) => {
-      if (target instanceof HTMLVideoElement) target.pause();
-    });
-    previews.forEach((video) => {
-      video.pause();
-      video.remove();
-    });
   };
 }

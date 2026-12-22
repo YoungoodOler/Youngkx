@@ -12,6 +12,9 @@ describe('Article videos', () => {
   it('previews a standalone X post without sharing tracking parameters', () => {
     const html = renderMarkdown('https://x.com/user/status/123?s=20&t=abc');
     expect(html).toContain('data-x-post="123"');
+    expect(html).toContain('data-video-frame');
+    expect(html).toContain('playsinline controls');
+    expect(html).toContain('视频加载中');
     expect(html).toContain('<a href="https://x.com/user/status/123">查看 X 原帖</a>');
     expect(html).not.toContain('t=abc');
   });
@@ -37,6 +40,8 @@ describe('Article videos', () => {
       const html = renderMarkdown('![a "clip"](' + url + ' "Preview")');
       expect(html).toContain('<video data-article-video muted loop playsinline');
       expect(html).toContain('src="' + url + '"');
+      expect(html).toContain('playsinline controls');
+      expect(html).toContain('<a href="' + url + '">打开原视频</a>');
       expect(html).toContain('aria-label="a &quot;clip&quot;" title="Preview"');
       expect(html).not.toContain('autoplay');
     },

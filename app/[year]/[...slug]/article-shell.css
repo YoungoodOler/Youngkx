@@ -233,19 +233,51 @@ html[data-theme='light'] .modern-article-content .ds-map-link {
   background: transparent;
   border: 0;
 }
-.modern-article-content [data-x-post] {
+.modern-article-content [data-video-frame] {
+  position: relative;
   display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
 }
-.modern-article-content [data-x-post] video:not(.ready),
-.modern-article-content [data-x-post] video.ready + a {
+.modern-article-content .video-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.modern-article-content .video-status::before {
+  content: '▶';
+  width: 34px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  font: 12px/1 sans-serif;
+  border: 2px solid;
+  border-radius: 6px;
+}
+.modern-article-content video[data-article-video] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+  visibility: hidden;
+}
+.modern-article-content [data-state='ready'] > video[data-article-video] {
+  visibility: visible;
+}
+.modern-article-content [data-state='ready'] > .video-status {
   display: none;
 }
-.modern-article-content video[data-article-video] {
-  display: block;
-  margin-inline: auto;
-}
-.modern-article-content img,
-.modern-article-content video[data-article-video] {
+.modern-article-content img {
   max-width: 100%;
   height: auto;
   border-radius: 14px;

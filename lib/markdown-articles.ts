@@ -25,6 +25,11 @@ type FrontMatterResult = {
 
 const frontMatterPattern = /^---[^\S\r\n]*\r?\n([\s\S]*?)\r?\n---[^\S\r\n]*(?:\r?\n|$)/;
 
+function videoFrame(attributes: string, url: string, label: string, post = '') {
+  const source = post ? '' : ` src="${url}"`;
+  return `<span data-video-frame${post}><video data-article-video muted loop playsinline controls preload="metadata"${source} aria-label=${attributes}></video><span class="video-status"><span role="status">视频加载中…</span><a href="${url}">${label}</a></span></span>`;
+}
+
 function xPostPreview(href: string, description = '') {
   const match =
     /^https?:\/\/(?:(?:www|mobile)\.)?(?:x|twitter)\.com\/([a-z0-9_]{1,15}|i\/web)\/status\/([1-9]\d{0,19})(?:\/video\/([1-4]))?\/?$/i.exec(
@@ -35,10 +40,15 @@ function xPostPreview(href: string, description = '') {
   const url = 'https://x.com/' + user + '/status/' + id + (index ? '/video/' + index : '');
   const label = description
     .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
-  const text = label ? `${label} · 查看 X 原帖` : '查看 X 原帖';
-  return `<span data-x-post="${id}" data-video-index="${index ?? 1}"><a href="${url}">${text}</a></span>`;
+  return videoFrame(
+    `"${label || 'X 视频'}"`,
+    url,
+    '查看 X 原帖',
+    ` data-x-post="${id}" data-video-index="${index ?? 1}"`,
+  );
 }
 
 const markdown = new Marked({
@@ -56,11 +66,14 @@ const markdown = new Marked({
       const preview = xPostPreview(token.href, token.text);
       if (preview) return preview;
       // Keep Marked's URL encoding, escaped description and optional title.
-      const image = Renderer.prototype.image.call(this, token);
+      const image: string = Renderer.prototype.image.call(this, token);
       if (!/\.(mp4|webm)$/i.test(token.href.split(/[?#]/, 1)[0])) return image;
-      return image.replace(
-        /^<img src="([^"]*)" alt=([\s\S]*)>$/,
-        '<video data-article-video muted loop playsinline preload="metadata" src="$1" aria-label=$2></video>',
+      if (
+        !['https:', 'http:'].includes(URL.parse(token.href, 'https://localhost/')?.protocol ?? '')
+      )
+        return image;
+      return image.replace(/^<img src="([^"]*)" alt=([\s\S]*)>$/, (_, url, attributes) =>
+        videoFrame(attributes, url, '打开原视频'),
       );
     },
     code({ text, lang }) {
