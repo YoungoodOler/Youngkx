@@ -2,6 +2,27 @@ import { describe, expect, it, vi } from 'vitest';
 import worker from '../cloudflare/worker.ts';
 import friendLinksSnapshot from '../content/friend-links.json';
 
+describe('Article media', () => {
+  it.each(['mp4', 'webm'])('streams %s ranges only from the articles prefix', async (ext) => {
+    const FILES = {
+      head: vi.fn(async () => ({ size: 10 })),
+      get: vi.fn(async () => ({ size: 10, body: new Response('ab').body })),
+    };
+    const url = 'https://www.youngkx.cn/media/articles/demo.' + ext;
+    const request = new Request(url, { headers: { Range: 'bytes=0-1' } });
+    const response = await worker.fetch(request, { FILES });
+    expect(response.status).toBe(206);
+    expect(response.headers.get('Content-Type')).toBe('video/' + ext);
+    expect(response.headers.get('Content-Range')).toBe('bytes 0-1/10');
+    expect(await response.text()).toBe('ab');
+    expect(FILES.get).toHaveBeenCalledWith('articles/demo.' + ext, {
+      range: { offset: 0, length: 2 },
+    });
+    expect((await worker.fetch(new Request(url, { method: 'PUT' }), {})).status).toBe(405);
+    expect((await worker.fetch(new Request(url + '.html'), {})).status).toBe(404);
+  });
+});
+
 function createAssets() {
   return {
     fetch: vi.fn(async () => new Response('asset response', { status: 200 })),

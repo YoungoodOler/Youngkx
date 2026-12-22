@@ -128,6 +128,22 @@ const worker = {
       return Response.redirect(url.toString(), 308);
     }
 
+    if (url.pathname.startsWith('/media/articles/')) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+      }
+      const name = url.pathname.slice('/media/articles/'.length);
+      if (!/^[a-z0-9-]+\.(mp4|webm)$/.test(name)) return new Response(null, { status: 404 });
+      return serveObject(
+        request,
+        env.FILES,
+        'articles/' + name,
+        name,
+        name.endsWith('.webm') ? 'video/webm' : 'video/mp4',
+        true,
+        'public, max-age=3600',
+      );
+    }
     if (url.pathname === '/api/gallery') {
       if (request.method !== 'GET')
         return new Response(null, { status: 405, headers: { Allow: 'GET' } });

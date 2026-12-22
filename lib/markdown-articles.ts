@@ -28,6 +28,15 @@ const frontMatterPattern = /^---[^\S\r\n]*\r?\n([\s\S]*?)\r?\n---[^\S\r\n]*(?:\r
 const markdown = new Marked({
   gfm: true,
   renderer: {
+    image(token) {
+      // Keep Marked's URL encoding, escaped description and optional title.
+      const image = Renderer.prototype.image.call(this, token);
+      if (!/\.(mp4|webm)$/i.test(token.href.split(/[?#]/, 1)[0])) return image;
+      return image.replace(
+        /^<img src="([^"]*)" alt=([\s\S]*)>$/,
+        '<video data-article-video muted loop playsinline preload="metadata" src="$1" aria-label=$2></video>',
+      );
+    },
     code({ text, lang }) {
       const language = lang?.trim().split(/\s+/, 1)[0].toLowerCase();
       // Keep output samples and unknown languages as escaped plain text.

@@ -233,7 +233,12 @@ html[data-theme='light'] .modern-article-content .ds-map-link {
   background: transparent;
   border: 0;
 }
-.modern-article-content img {
+.modern-article-content video[data-article-video] {
+  display: block;
+  margin-inline: auto;
+}
+.modern-article-content img,
+.modern-article-content video[data-article-video] {
   max-width: 100%;
   height: auto;
   border-radius: 14px;

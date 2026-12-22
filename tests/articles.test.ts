@@ -8,6 +8,26 @@ import { parseFrontMatter, renderMarkdown } from '@/lib/markdown-articles';
 import { absoluteUrl } from '@/lib/site';
 import { getTagTitle, normalizeTag } from '@/lib/tag-titles';
 
+describe('Article videos', () => {
+  it.each(['/media/articles/demo.mp4', 'https://cdn.example/demo.WEBM?v=1#t=2'])(
+    'embeds %s with an escaped label and no eager autoplay',
+    (url) => {
+      const html = renderMarkdown('![a "clip"](' + url + ' "Preview")');
+      expect(html).toContain('<video data-article-video muted loop playsinline');
+      expect(html).toContain('src="' + url + '"');
+      expect(html).toContain('aria-label="a &quot;clip&quot;" title="Preview"');
+      expect(html).not.toContain('autoplay');
+    },
+  );
+
+  it('preserves images, ordinary links and code samples', () => {
+    const html = renderMarkdown('![cover](/a.jpg?file=a.mp4) [clip](/a.mp4) ' + '`![](/a.mp4)`');
+    expect(html).toContain('<img src="/a.jpg?file=a.mp4" alt="cover">');
+    expect(html).toContain('<a href="/a.mp4">clip</a>');
+    expect(html).not.toContain('<video');
+  });
+});
+
 describe('Markdown front matter', () => {
   it('keeps heading anchors unique when repeated titles collide with numbered titles', () => {
     const html = renderMarkdown('## Example\n## Example\n## Example-2\n## Example\n## Example-2');

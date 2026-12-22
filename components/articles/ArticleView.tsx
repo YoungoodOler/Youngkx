@@ -252,6 +252,33 @@ export default function ArticleView({
   }, [tocOpen]);
 
   useEffect(() => {
+    const videos = contentRef.current?.querySelectorAll<HTMLVideoElement>(
+      'video[data-article-video]',
+    );
+    if (!videos?.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (!entry.isIntersecting) {
+          video.pause();
+          continue;
+        }
+        video.muted = true;
+        void video.play().catch((error) => {
+          // Scrolling out during startup aborts play. Only show controls for genuine failures.
+          if (error.name !== 'AbortError') video.controls = true;
+        });
+      }
+    });
+    videos.forEach((video) => observer.observe(video));
+    return () => {
+      observer.disconnect();
+      videos.forEach((video) => video.pause());
+    };
+  }, [article.content]);
+
+  useEffect(() => {
     const root = contentRef.current;
     if (!root) return;
 
