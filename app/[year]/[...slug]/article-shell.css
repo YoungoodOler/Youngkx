@@ -181,12 +181,15 @@ html[data-theme='light'] .modern-article-content .ds-map-link {
   background: transparent;
 }
 .modern-article-content code {
-  padding: 3px 7px;
-  color: #93e3c7;
-  background: #64e1b914;
-  border: 1px solid #64e1b91f;
-  border-radius: 3px;
   font-family: var(--mono);
+}
+.modern-article-content code:not(pre code) {
+  padding: 0.08em 0.3em;
+  color: #c4cdf3;
+  background: #aab9f014;
+  border-radius: 4px;
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
 }
 .modern-article-content > pre {
   margin: 26px 0;

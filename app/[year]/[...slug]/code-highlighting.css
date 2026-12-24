@@ -64,10 +64,9 @@ html[data-theme='light'] .modern-article-content {
   --code-muted: #647087;
 }
 
-html[data-theme='light'] .modern-article-content code {
-  color: var(--syntax-string);
-  background: #e9f2ec;
-  border-color: #d5e5da;
+html[data-theme='light'] .modern-article-content code:not(pre code) {
+  color: #454e79;
+  background: #535f9910;
 }
 
 html[data-theme='light'] .modern-article-content > pre,
