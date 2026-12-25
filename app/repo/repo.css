@@ -1,9 +1,12 @@
 .repo-page {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
   min-height: 100svh;
 }
 .repo-body {
+  flex-grow: 1;
   padding-bottom: 100px;
 }
 .repo-breadcrumb,
